@@ -1,0 +1,51 @@
+project:
+  type: book
+  output-dir: _site
+  pre-render: python3 check_public.py
+  render:
+    - "*.qmd"
+  resources:
+    - "slides/*.pdf"
+
+book:
+  title: "Qualitative coding schemes meet language models"
+  subtitle: "Notes from a PhD hackathon on LLMs, cognitive friction and the measurement of conversational repair"
+  author: "Riccardo Fusaroli"
+  date: "2026-12-02"
+  site-url: https://fusaroli.github.io/llm-repair-hackathon/
+  repo-url: https://github.com/fusaroli/llm-repair-hackathon
+  repo-branch: main
+  page-footer:
+    center: "Text CC BY 4.0. No transcripts or annotations from the corpus are published here: all dialogue examples are invented."
+  chapters:
+    - index.qmd
+    - part: "Part I — The course"
+      chapters:
+        - 01-TheCourse.qmd
+    - part: "Part II — What we learned"
+      chapters:
+        - 02-FuzzyConstructs.qmd
+        - 03-ImplicitKnowledge.qmd
+        - 04-TestingTogether.qmd
+        - 05-ImprovingTogether.qmd
+        - 06-LLMInTheLoop.qmd
+    - part: "Part III — Running it yourself"
+      chapters:
+        - 07-Codebook.qmd
+        - 08-PromptLadder.qmd
+        - 09-Readings.qmd
+        - 10-RunningItAgain.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    search: true
+    page-navigation: true
+    fig-align: center
+
+execute:
+  echo: false
+  warning: false
+  message: false

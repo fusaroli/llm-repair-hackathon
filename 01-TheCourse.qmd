@@ -1,0 +1,73 @@
+---
+title: "How the course worked"
+---
+
+## Why repair
+
+Conversational repair is how we signal potential misunderstandings: *huh?*, *you want the what?*, *the red one?* It happens about once every 1.4 minutes in adult conversation (Dingemanse et al., 2015). In an ongoing project we got interested in how children learn how to respond to repair from caregivers and how to produce repairs themselves, and realized that repair might assume quite distinctive functions in these interactions.
+
+But for now what matters is that we have a conceptually interesting construct (repair) and a corpus in which to identify it: autistic and non-autistic children aged 2–5 playing with a caregiver, up to six visits each, 383 sessions in all ([Fusaroli et al., 2019](https://doi.org/10.1016/j.cognition.2018.10.022)). This gives us both data and a substantive question to keep in mind throughout the exercise (annotations are not done in the void!): do autistic and non-autistic children, and their caregivers, differ in how often and how they initiate repair?
+
+Repair is a good test case for LLM annotation because it has a clear definition and fuzzy edges ([Chapter 2](02-FuzzyConstructs.qmd)). That is exactly where friction can do some work.
+
+## Three critical stances
+
+I made sure that at every step we'd keep three critical attitudes.
+
+*Critical of the LLMs.* Annotation becomes cheap, but is the model measuring our construct? We evaluated its labels against expert annotations, sorted its errors by cause, and checked whether they changed the scientific conclusion.
+
+*Critical of the scheme.* Where the model, the codebook and the experts disagreed, was the scheme blind to something, or had the coding practice drifted away from it?
+
+*Critical of ourselves.* How do we stay in charge of every decision? The LLM was there as a sparring partner whose disagreements make implicit decisions explicit, not as an oracle. The main product was meant to be a better codebook, not a better prompt.
+
+## The course map
+
+Nine steps over two days. Day 1 was about formalising the construct: coding by hand, then climbing a ladder of prompts. Day 2 was about testing what we had built and designing where, if anywhere, LLMs could productively fit in scientific workflows for specific annotation problems.
+
+<div class="day-label">Day 1 · Formalise the construct</div>
+<div class="station-grid">
+<div class="station"><div class="n">1 · The construct</div><div class="do">A talk on the coding scheme; codebook v0</div><div class="get">A shared definition of repair</div></div>
+<div class="station"><div class="n">2 · Code by hand (M1)</div><div class="do">Calibration excerpts, blind</div><div class="get">Your agreement with the experts: the human ceiling</div></div>
+<div class="station"><div class="n">3 · The prompt ladder (M2)</div><div class="do">P1 to P4 on 40 dev items, 3 runs each</div><div class="get">κ per prompt, and the disagreements</div></div>
+<div class="station"><div class="n">4 · Detection (M2)</div><div class="do">Find every initiation in 80-line excerpts</div><div class="get">How many repairs the model misses</div></div>
+</div>
+<div class="day-label">Day 2 · Test it, then decide where the LLM belongs</div>
+<div class="station-grid">
+<div class="station"><div class="n">5 · Error audit</div><div class="do">Why did each disagreement happen?</div><div class="get">Causes: text, rules, model, practice</div></div>
+<div class="station"><div class="n">6 · Revise & freeze</div><div class="do">Codebook v1 and one prompt</div><div class="get">One frozen pipeline per team</div></div>
+<div class="station"><div class="n">7 · Held-out test</div><div class="do">40 unseen items, 3 runs</div><div class="get">Does it generalise?</div></div>
+<div class="station"><div class="n">8 · Group bias</div><div class="do">Autistic vs. non-autistic on the same items</div><div class="get">Does the conclusion change?</div></div>
+<div class="station"><div class="n">9 · LLM in the loop</div><div class="do">Design where the LLM enters the coding process</div><div class="get">Where the friction goes, and what stays independent</div></div>
+</div>
+
+## Teams, data and tools
+
+There were five teams: four of PhD students and researchers (A to D), and team E, three BSc students who joined as observers and did a lighter version of the exercises. Each team had its own dev set: 40 classification items (an eight-line window in which you decide about the marked line) and five detection excerpts (80 lines with nothing marked, in which you find every initiation). A common held-out set of 40 items stayed locked away until Day 2.
+
+What LLM to use was a big question. Had I had more time, I would have used a completely open LLM (say OLMo). Instead we used AU Copilot, the university's enterprise version, with all the data security options on and memory off, and every prompt ran three times in fresh chats. Every prompt, run and codebook decision went into a team logbook, which turned out to be the thing that made the pipeline glitches visible ([Chapter 5](05-ImprovingTogether.qmd)).
+
+## Day 1 · Wednesday 18 November · Formalise the construct
+
+*Morning.* Welcome, the three stances and the data rules. Then the construct: why repair, a talk on the coding scheme by one of its authors, and the corpus. Then **M1, code by hand**: blind calibration, in silence, on two excerpts of about 60 lines each; comparison within the team; and only then the reveal of the expert annotations. The debrief was about how far apart we all were: the human ceiling, and why it is really a caregiver ceiling.
+
+*Afternoon.* Two short talks, on traditional NLP for annotation and on prompting LLMs. Then **M2, the prompt ladder**: P1 no codebook → P2 codebook → P3 + examples → P4 reason first, on the dev items, three runs each. Then detection: the same codebook on raw excerpts, where nothing is marked. The teams finished their runs as homework between the two days.
+
+## Day 2 · Wednesday 25 November · Test it, then decide where the LLM belongs
+
+*Morning.* The pooled results of the Day 1 ladder, and what broke the pipelines. Then the **error audit**: each team went through its disagreements (between runs, between the LLM and the experts, between the experts and the codebook) and sorted them by cause, while two members had an LLM audit the expert annotations against the codebook. A plenary on what the audits found. Then **revise and freeze**: change the codebook, the prompt or the examples, check on dev, keep or drop, and freeze one pipeline before lunch.
+
+*Afternoon.* The **held-out test**: the frozen pipelines, unchanged, on 40 unseen items, three runs. The comparison: dev vs. held-out, reproducibility across teams, and **group bias**, i.e. whether the pipelines reach the same conclusion about autistic and non-autistic children. Then **LLM in the loop**: each team designed a workflow, for this project or for their own research ([Chapter 6](06-LLMInTheLoop.qmd)), and we ended with a discussion of when to use an LLM at all, and what to report.
+
+I had also planned three things that we dropped for lack of time: a blind human baseline (Round 0) on the held-out items, held-out detection, and a test of whether the codebook travels to two other corpora (children aged 8–16 talking with an adult, and teenagers talking with each other). They are back in the longer version ([Chapter 10](10-RunningItAgain.qmd)).
+
+## The exercises in brief
+
+*M1 · Calibration.* Code two excerpts line by line, alone, with the transcript only: no video, no intonation. Then compare within your team, and only then with the expert annotations. Record every disagreement and decide what the codebook should say about it.
+
+*M2 · The ladder.* Run four prompts of increasing structure ([Chapter 8](08-PromptLadder.qmd)), three times each, paste the outputs into the team's scoring sheet, and look at κ, sensitivity, specificity and how stable the runs are. Then try detection on raw excerpts, where the model has to find the repairs, not just classify them.
+
+*Day 2 · Audit, freeze, test.* Classify the errors by cause, change one thing at a time, freeze, and run the frozen pipeline on the held-out set without touching it. Then compare across teams and across groups of children.
+
+*Day 2 · LLM in the loop.* Design a workflow for a real question, starting from three questions ([Chapter 6](06-LLMInTheLoop.qmd#the-design-exercise)).
+
+The transcripts are pseudonymised research data and are not public. Participants worked only through AU Copilot and deleted the data after the course.

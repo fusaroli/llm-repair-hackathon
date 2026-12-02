@@ -1,0 +1,57 @@
+---
+title: "Running it again"
+---
+
+If you want to run something like this with your own construct and data, these notes have the codebook, the prompts, the readings and the plan. What they don't have is the data and the scoring sheets (ask me if you want the sheets). Here is what to bring, and what I'd change next time.
+
+## What you need
+
+*A construct with a written coding scheme*, and someone who knows how it is used in practice. The gap between the two is where much of the learning happens.
+
+*Expert-annotated items*: a dev set per team, and a common held-out set that nobody sees until the pipelines are frozen.
+
+*An approved LLM interface* for your data, and the discipline of three runs per prompt in fresh chats.
+
+*A scoring sheet and a logbook per team*: κ, sensitivity and specificity per run and for the majority, and every prompt, run and codebook decision written down.
+
+*The estimand*: the comparison your research question depends on, so that every pipeline gets checked against it, not only against κ.
+
+## What I'd change
+
+Some of this comes from the closing discussions, some from what broke along the way.
+
+### Longer, with modules chosen for the audience
+
+Two days were not enough. Next time: three or four days, a longer core, then modules chosen for the people in the room.
+
+The biggest change to the core is that the teams build the codebook and the prompts themselves, instead of getting them ready-made. They write a first codebook from the readings and their own calibration disagreements, write their own prompts from it, and revise both after the audit. Our codebook and prompts come in only at the end of each step, as a comparison ("your codebook vs. ours" is a good exercise in itself), and as a fallback for a team that gets stuck or a course that runs late.
+
+| Day | Morning | Afternoon |
+|---|---|---|
+| 1 · The construct | Repair and the coding scheme; the estimand; code by hand; the human ceiling | Write your own codebook from the readings and the calibration disagreements; compare with ours |
+| 2 · The instrument | Write your own prompts (zero-shot, codebook, examples, reasoning); three runs each; detection | Error audit; revise the codebook and the prompt; freeze |
+| 3 · The test | Held-out run, classification and detection, with a blind human baseline; group bias and estimands | A module |
+| 4 (optional) · Modules | A module | A module, or your own projects |
+
+The modules, each half a day to a day:
+
+- **Generalisation.** Run the frozen pipelines on another population: older children talking with an adult, or teenagers talking with each other (the two corpora we considered and dropped, [Chapter 9](09-Readings.qmd)). Which rules carry over, and which were really about 2–5-year-olds and their caregivers?
+- **Your own open model.** Install an open model, say OLMo, run the ladder on it, and perhaps fine-tune it on the expert annotations. No more chat-interface limits: the model version is fixed, the temperature can be set, every prompt is logged, and someone else can rerun the whole pipeline.
+- **Systematic reviews and meta-analyses.** Screening abstracts and extracting data from papers are annotation tasks too, with a codebook (the inclusion criteria, the extraction sheet) and an estimand (the pooled effect). Same steps: the human ceiling, the ladder, the audit, the held-out test, and whether the pipeline changes the meta-analytic conclusion.
+- **LLM in the loop, built and run.** Design a workflow in detail, run it, and evaluate it ([below](#the-llm-in-the-loop-module)).
+
+### Simpler materials, and a visible overview
+
+Each team had a shared Google Sheet: the team's items with the expert annotations, a paste tab for each prompt version, and a summary computing κ, sensitivity and specificity for every run and for the majority. Next to it, a logbook of every prompt, run and codebook decision.
+
+The sheets were too complicated. One paste tab per run and one summary would do. Pasting was also fragile: output pasted with spaces instead of tabs was scored as missing, and nothing stopped a team from pasting a dev run into the held-out tab (it happened once). Next time the sheet should accept tabs, semicolons and commas, and flag wrong column counts and items from the wrong set.
+
+A fixed freeze form would make sure a frozen pipeline arrives complete (prompt, codebook, mode, detection prompt: no team sent the last one). The course map ([Chapter 1](01-TheCourse.qmd)) should come back at the start of every module, not only of each day, with "you are here", so it's obvious what each step produces and where it's heading. And the speaker labels: the adult is the caregiver, not always the mother, so CAR everywhere.
+
+### Estimands from day one
+
+The group-bias result (every pipeline widened the autistic–non-autistic gap) came at the very end of Day 2. Next time the estimand comes first: what will the paper claim, and does each prompt version move it? Every version gets scored on the estimand next to κ.
+
+### The LLM-in-the-loop module
+
+The designs in [Chapter 6](06-LLMInTheLoop.qmd) deserve to be built, not just discussed: hidden negatives in a review queue, with the miss rate estimated at the end; a script checker around the LLM (format, labels, cheap rule checks, whether P4's quoted evidence is in the window), with failures sent back to the model; an uncertainty-graded queue, with a check of whether the model's uncertainty is calibrated; and a builder–critic loop with the Sarcasmatron, run on a team's own codebook, with a held-out set the loop never sees.

@@ -1,0 +1,158 @@
+---
+title: "Testing the LLM, testing our understanding"
+---
+
+```{r setup-testing, include=FALSE}
+library(ggplot2)
+# categorical slots 1-4 (validated: CVD and normal-vision separation pass; contrast below 3:1 for
+# slots 3-4, so every series is also labelled directly and every figure has a table)
+team_col <- c("Team A" = "#2a78d6", "Team B" = "#eb6834", "Team C" = "#1baf7a", "Team D" = "#eda100",
+              "Experts" = "#4b5563")
+ink <- "#1f2a37"; muted <- "#4b5563"; grid <- "#e7e3da"
+theme_course <- theme_minimal(base_size = 13) +
+  theme(panel.grid.minor = element_blank(), panel.grid.major = element_line(colour = grid, linewidth = 0.4),
+        axis.text = element_text(colour = muted), axis.title = element_text(colour = muted),
+        plot.background = element_rect(fill = "#fcfcfb", colour = NA), legend.position = "none",
+        plot.title = element_text(colour = ink, face = "bold", size = 14), plot.title.position = "plot")
+```
+
+With more time I would have tested how the LLMs actually use the codebook and the prompt, as [Halterman and Keith (2025)](https://arxiv.org/abs/2407.10747) do with behavioural tests of codebook compliance (one of the course readings, [Chapter 9](09-Readings.qmd)). Here I did something simpler: a ladder of prompts, each adding one component.
+
+This lets us ask three questions. What does each part of a prompt do to the model's idea of repair? Can we trust the reasons the model gives for its labels? And when a pipeline agrees well with the experts, does it still give the right answer to the research question?
+
+## The task
+
+Everything in this chapter is **classification**: the model gets an eight-line stretch of transcript with one line marked `>>`, and decides whether that line is a repair initiation and, if so, which type (open initiation, restricted request, restricted offer, repetition, other). Otherwise: *not repair*. That's easier than *detection*, finding every initiation in 80 unmarked lines. We tried detection on Day 1, but too few runs came back to say anything, and we dropped it on Day 2. Something for next time.
+
+A few things to keep in mind when reading the numbers:
+
+- **The items are not a sample of conversation.** About three quarters are lines the experts coded as repair initiations. The rest are *hard negatives*: look-alikes, such as an echo or a *what?*, that the experts did not code as repair. In the corpus only about 2% of lines are initiations, so these numbers describe the hard cases, not everyday talk.
+- **The reference** is the expert annotation of each item: one trained coder, who had the video.
+- **Three runs, each in a fresh chat.** The label is the majority of the three; when all three differ (at most 5 of 155 items per prompt), the item counts as *not repair*.
+
+| Measure | What it counts |
+|---|---|
+| κ | Agreement with the experts over all six labels (five types plus *not repair*), corrected for chance |
+| Sensitivity | Of the expert repairs, the share the model called a repair of any type |
+| Specificity | Of the hard negatives, the share the model called *not repair* |
+| Same type | Of the items both called a repair, the share where the type matched |
+| Stability | The share of items where all three runs gave the same label |
+
+## The ladder: the codebook buys sensitivity and costs specificity
+
+The four prompts are in [Chapter 8](08-PromptLadder.qmd): P1 gives no codebook, P2 adds it, P3 adds worked examples, P4 asks for one sentence of evidence before each label. The numbers pool teams A to D, the four teams that ran every prompt three times: 155 dev items, 116 expert repairs and 39 hard negatives.
+
+```{r ladder, fig.width=6.5, fig.height=4.6, fig.alt="Path through four points, with sensitivity on the vertical axis and specificity on the horizontal axis. P1, no codebook: specificity 0.90, sensitivity 0.72. P2, codebook: 0.79 and 0.78. P3, plus examples: 0.85 and 0.86. P4, evidence first: 0.67 and 0.89. Every codebook prompt sits higher than P1, and P2 and P4 sit further left."}
+lad <- data.frame(p = c("P1 · no codebook", "P2 · codebook", "P3 · + examples", "P4 · + evidence first"),
+                  spec = c(35, 31, 33, 26) / 39, sens = c(84, 91, 100, 103) / 116)
+ggplot(lad, aes(spec, sens)) +
+  geom_path(colour = muted, linewidth = 0.6) +
+  geom_point(size = 3.4, shape = 21, fill = "#fcfcfb", colour = ink, stroke = 1.6) +
+  geom_text(aes(label = p), hjust = c(0.5, 0, 0, 0.5), nudge_x = c(0, 0.012, 0.014, 0),
+            nudge_y = c(-0.02, 0, 0, 0.02), size = 3.7, colour = ink) +
+  scale_x_continuous(limits = c(0.55, 1), breaks = seq(0.6, 1, 0.1)) +
+  scale_y_continuous(limits = c(0.65, 0.95), breaks = seq(0.7, 0.9, 0.1)) +
+  labs(x = "Specificity: hard negatives left alone", y = "Sensitivity: expert repairs\ncalled a repair",
+       title = "With the codebook, the model calls more lines repairs") +
+  theme_course
+```
+
+| Prompt | κ | Sensitivity | Specificity | Same type | Stability |
+|---|---|---|---|---|---|
+| P1 · no codebook | 0.60 | 0.72 (84/116) | 0.90 (35/39) | 83% | 59% |
+| P2 · codebook | 0.64 | 0.78 (91/116) | 0.79 (31/39) | 87% | 58% |
+| P3 · + examples | 0.70 | 0.86 (100/116) | 0.85 (33/39) | 84% | 66% |
+| P4 · + evidence first | 0.65 | 0.89 (103/116) | 0.67 (26/39) | 82% | 74% |
+
+(Team D ran P2 in the wrong chat mode, which pulls P2 down a little.)
+
+Three things stand out.
+
+1. **The codebook widened what the model calls repair.** Every codebook prompt found more expert repairs than P1, and P2 and P4 also called more hard negatives repairs, mostly echoes. The codebook counts anything with the *form* of a repair initiation, a broader construct than the model's default ([Chapter 3](03-ImplicitKnowledge.qmd)).
+
+2. **The type is the easy part.** When the model and the experts both said "repair", they agreed on the type 82–87% of the time, codebook or not. Nearly all the disagreement is about *whether* a line is a repair, which is also where the human coders disagreed most ([Chapter 2](02-FuzzyConstructs.qmd)).
+
+3. **The gains are small next to the differences between item sets.** With P1, κ ranged from 0.47 to 0.79 across the four teams, because their items differed in difficulty. The best codebook prompt added between 0.04 and 0.16 to a team's P1 κ.
+
+## One run is not a measurement
+
+The same prompt on the same 40 items, in three fresh chats, gives three different scores. Across the 16 team × prompt cells, the gap between the best and the worst run had a median of 0.14 in κ. It reached 0.36 for one team's P2 (0.40, 0.73, 0.76) and 0.43 for another team's P1 (0.43 to 0.86). That's larger than any difference between prompts in the table: a team comparing prompts on single runs would have been tuning on noise.
+
+The majority of three steadies the label, but the runs still agreed on only 58–74% of items. Asking for evidence first (P4) made them agree more often, *without* making them more accurate.
+
+## Can we trust the reasons?
+
+P4 asked the model to write one sentence before each label: what the target line does to the line before, and how the next line responds. Teams A to D produced 465 of them (three runs × 155 items), and I went through them.
+
+**The quotes are real.** All 791 fragments in quotation marks occur in the item. The model never invented a quote.
+
+**The descriptions are right, even when the label is wrong.** I read the 132 sentences that came with a wrong label and asked whether a coder would accept what they say about the target line and the next one. In 129 cases, yes (my reading, one person's). The three slips: one describes the next line instead of the target, one applies an exclusion to the wrong speaker, and one says an exclusion applies and then labels the line a repair anyway. So the model mostly saw the deciding cue, and then applied a rule differently from the experts. A reason that sounds right doesn't tell you the label is right.
+
+**The verb narrows the label, but rarely fixes it.** I sorted the sentences by the verb they use for the target line and looked at which labels each verb went with:
+
+| Verb for the target line | Sentences | Labels given | Accuracy |
+|---|---|---|---|
+| *responds to an attention call* | 21 | not repair 21 | 0.19 |
+| *corrects* | 31 | other 29, repetition 2 | 0.90 |
+| *recasts, reformulates, expands* | 56 | restricted offer 51, other 5 | 0.64 |
+| *re-asks* | 8 | other 7, not repair 1 | 0.12 |
+| *offers, supplies, checks* | 33 | restricted offer 28, other 5 | 0.76 |
+| *answers, responds* | 25 | not repair 19, other 6 | 0.52 |
+| *repeats, echoes* | 150 | repetition 103, not repair 39, other labels 8 | 0.64 |
+| *asks, what, huh* | 133 | open initiation 48, restricted request 46, not repair 39 | 0.92 |
+
+The rows go from the verbs that come closest to fixing the label to those that leave it most open. *Attention call*, *corrects*, *recasts* and *re-asks* nearly fix it. Two of them, *attention call* and *re-asks*, are the least accurate rows in the table, and both are the codebook's own rules applied word for word: a *what?* after an attention-getter such as *look* is not a repair, and re-asking one's own question is *other*. The experts coded those lines differently: the clearest cases of practice and codebook coming apart ([Chapter 3](03-ImplicitKnowledge.qmd)). The two most frequent verbs leave a real choice: after *repeats*, repetition or not repair (right 64% of the time); after *asks*, a type or not repair (right 92%). That remaining choice is where the codebook's boundary rules, such as the exclusions for repetitions, do the deciding.
+
+**The same description doesn't always give the same label.** Within a team, the three runs on an item disagreed in 80 pairs of runs, on 40 items. In 49 of those pairs both sentences used the same verb, and once the very same sentence came with two different labels. Half of the disagreements (40 of 80) were between *repetition* and *not repair*, as in *"CAR repeats CHI's 'ducks' but immediately continues"* (an invented example of the pattern): two rules of the codebook both fit that sentence. Hedges (*but*, *although*, *appears*, *unclear*) carry a little information: sentences with one came with a correct label 64% of the time, those without 75%.
+
+So does the sentence ground the label, with the codebook's rules settling what the verb leaves open? Or is it produced alongside the decision, a parallel account that usually agrees with the label without causing it? Our data can't tell these apart, so I'd stay skeptical. Either way, the sentence is a useful hypothesis for an error audit, because it gives the model's reading of the line and points to the rule that would turn that reading into the label. For each disagreement with the experts:
+
+1. Check the reading against the transcript. If it is wrong, the error is the model's.
+2. If it is right, find the rule that turns that reading into that label. If it's the codebook's, the disagreement is between the codebook and the experts' practice.
+3. If no rule does it, or the same reading gets other labels in other runs, the sentence explains nothing for that item: treat it as a boundary case.
+
+Whether the sentence grounds the label can also be tested: give the model a fixed description and see whether the label follows, or change one word (*repeats* to *recasts*) and see whether the label moves. We didn't get to run these tests.
+
+## Accurate pipelines, biased estimand {#sec-estimand}
+
+This check came last, and it's the one that matters most. We don't annotate repair to get a good κ; we annotate it to answer a question, and our question compares groups. So I asked whether the frozen pipelines reach the same group comparison as the experts, following [Baumann et al. (2025)](https://arxiv.org/abs/2509.08825) on "LLM hacking": do reasonable implementation choices change the statistical conclusion?
+
+- **The pipelines.** On Day 2 each team froze one pipeline, a codebook plus a prompt ([Chapter 5](05-ImprovingTogether.qmd)), and ran it unchanged, three times, on 40 held-out items nobody had seen.
+- **The items.** 12 from autistic children's sessions (ASD) and 28 from non-autistic children's sessions (TD). The experts coded 8 of the 12 ASD items and 22 of the 28 TD items as repair initiations; the rest are hard negatives.
+- **The estimand.** The percentage of items coded as repair in the ASD group minus the same percentage in the TD group. The items were selected, so this is not a corpus rate: it's a stand-in that shows whether a pipeline's errors depend on the group. The *shift* is a pipeline's difference minus the experts' difference on the same items.
+- **Scoring.** Majority of three runs, no majority = *not repair*. The intervals resample items within each group, 10,000 times.
+
+```{r estimand, fig.width=7, fig.height=3.6, fig.alt="Dot and interval chart of the ASD minus TD difference in the percentage of items coded as repair. Experts: minus 12 points, interval minus 43 to plus 17. Team A minus 29, B minus 25, C minus 29, D minus 17. All four pipelines lie to the left of the experts, and every interval is about 60 points wide."}
+est <- data.frame(who = factor(c("Experts", "Team A", "Team B", "Team C", "Team D"),
+                               levels = rev(c("Experts", "Team A", "Team B", "Team C", "Team D"))),
+                  d = c(-12, -29, -25, -29, -17), lo = c(-43, -61, -57, -61, -49), hi = c(17, 4, 7, 4, 15))
+ggplot(est, aes(d, who, colour = who)) +
+  geom_vline(xintercept = 0, colour = muted, linewidth = 0.4) +
+  geom_vline(xintercept = -12, colour = team_col["Experts"], linewidth = 0.5, linetype = "22") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0, linewidth = 0.9) +
+  geom_point(size = 3.6, shape = 21, fill = "#fcfcfb", stroke = 1.8) +
+  geom_text(aes(label = sub("-", "−", sprintf("%+d", d))), hjust = 0, nudge_x = 1.2, nudge_y = 0.3, size = 3.7, colour = ink) +
+  scale_colour_manual(values = team_col) +
+  scale_x_continuous(limits = c(-65, 20), breaks = seq(-60, 20, 20), labels = function(x) ifelse(x == 0, "0", sub("-", "−", sprintf("%+d", x)))) +
+  labs(x = "ASD − TD, percentage points of items coded as repair (95% bootstrap interval)", y = NULL,
+       title = "Every pipeline widens the gap") +
+  theme_course + theme(panel.grid.major.y = element_blank(), axis.text.y = element_text(colour = ink, size = 12))
+```
+
+| | ASD repairs found (of 8) | ASD false alarms (of 4) | TD repairs found (of 22) | TD false alarms (of 6) | % repair ASD / TD | ASD − TD [95% interval] | Shift vs. experts |
+|---|---|---|---|---|---|---|---|
+| Experts | 8 | 0 | 22 | 0 | 67% / 79% | −12 [−43, +17] | |
+| A | 5 | 1 | 20 | 2 | 50% / 79% | −29 [−61, +4] | −17 |
+| B | 6 | 0 | 19 | 2 | 50% / 75% | −25 [−57, +7] | −13 |
+| C | 5 | 1 | 20 | 2 | 50% / 79% | −29 [−61, +4] | −17 |
+| D | 5 | 2 | 19 | 2 | 58% / 75% | −17 [−49, +15] | −5 |
+
+**The pipelines miss ASD repairs.** In TD sessions every pipeline found 19 or 20 of the 22 expert repairs; in ASD sessions, 5 or 6 of 8. False alarms were about the same in both groups. So the gap widens from 12 points to between 17 and 29, in the same direction for every team. One of the ASD repairs that all four pipelines dropped is a child's turn transcribed as unintelligible, which the experts coded from the video.
+
+**Accuracy doesn't show it.** Team B labelled 83% of ASD items correctly and 71% of TD items, so it looks *better* on the autistic group, and it still widens the gap by 13 points. The bias is in the direction of the errors, not in their number.
+
+**A small shift is not the sign of a good pipeline.** Team D's gap is closest to the experts' because its errors go both ways: it drops three ASD repairs and adds two ASD repetitions that the experts call not repair. Its ASD accuracy, 58%, is the lowest of the four (tied with A).
+
+**The type moves too.** Among the items each pipeline called a repair in ASD sessions, the share coded *repetition* was 33% for A and B, 50% for C and 57% for D, against 25% for the experts; in TD sessions it stayed between 24% and 36%, against 23%. These shares rest on six or seven items, so one item moves them by about 15 points. But echoing is exactly what an autism paper would want to interpret.
+
+**What 40 items can and cannot show.** The intervals span about 60 points, so nobody could claim a group difference here, with or without the experts, and the shift itself is not established either (A's paired interval runs from −51 to +18). What is suggestive is that all four pipelines move the same way, though they are not four independent replications: they share many of their errors ([Chapter 6](06-LLMInTheLoop.qmd)). Scale up to 383 sessions and the sampling interval shrinks, while a systematic difference in sensitivity between groups does not. That's why validation has to report sensitivity by group and speaker, not one overall κ.

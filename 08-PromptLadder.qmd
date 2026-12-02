@@ -1,0 +1,110 @@
+---
+title: "The prompt ladder"
+subtitle: "Four prompts of increasing structure, plus the Day 2 changes"
+invented-examples: true
+---
+
+The ladder is the core of Day 1. Each rung adds one thing (a codebook, worked examples, reasoning before the label), so you can see what each component does to the model's idea of repair. The teams ran it on their own 40 dev items, each prompt three times in fresh chats. The templates were only starting points: teams changed them as they liked and logged every version, and could add their own variants (V1, V2), e.g. P2 with their Day 1 decisions written into the codebook. Below the prompts are shortened to their core; the full output instructions are in P2.
+
+## Ground rules for an LLM as an annotation instrument
+
+1. **Only the approved instrument.** Here: the university's enterprise Copilot, never a personal account; uploaded files deleted after the course.
+2. **One run = one fresh chat**, memory and personalisation off, so earlier runs don't leak into later ones.
+3. **No web.** Every prompt says *use only the codebook; do not search the web or use outside knowledge*; runs that show web sources are flagged.
+4. **Fix and log the model and mode** (for us, Copilot's *Think deeper*). You can't set the temperature in a chat interface, so every prompt runs three times: the scoring uses the majority label and reports how often the runs agree.
+5. **Check the output, every time:** one line per item, tab-separated, item id first. Most failures on Day 1 were format failures.
+6. **Never paste the expert annotations or metadata** (diagnosis, speaker group) into a coding chat.
+
+## P1 · No codebook
+
+What we are usually tempted to do: hand the thinking to the model. What does it think repair is?
+
+```
+You are annotating transcripts of conversations between caregivers (CAR) and young
+children (CHI, 2-5 years). Do not search the web or use outside knowledge.
+
+For each item, look at the line marked ">>" and decide whether it is an other-initiated
+repair initiation, i.e. the speaker signals trouble with the OTHER speaker's previous talk.
+If it is, classify it as one of: open initiation, restricted request, restricted offer,
+repetition, other. If it is not, answer: not repair.
+
+Output, in a code block, one item per line: item_id <tab> init_type. No header, no commentary.
+```
+
+## P2 · Codebook, zero-shot
+
+```
+You are a trained conversation-analytic coder. Apply the codebook below EXACTLY as written.
+Use only the codebook; do not search the web or use outside knowledge.
+
+=== CODEBOOK START ===
+[the codebook, or your team's version, pasted or uploaded]
+=== CODEBOOK END ===
+
+Task: for each item, code ONLY the line marked ">>" (the other lines are context).
+Give init_type; if it is a repair, also give understanding, uptake and repair_type
+(uptake and repair_type are judged from the line immediately after ">>", which is T+1).
+If it is a repair but uptake is no or unclear, set repair_type to none.
+If it is not a repair, write not repair and leave the other three columns blank.
+
+Output inside a code block, one item per line, exactly 5 tab-separated columns starting
+with item_id, labels spelled as in the codebook. No header row, no commentary.
+item-01	restricted offer	yes	yes	acknowledgement
+item-02	not repair
+```
+
+## P3 · Codebook + worked examples
+
+P2 with a block of 4–8 worked examples after the codebook, taken from the Day 1 calibration excerpts (lines both expert coders agreed on) and formatted like an item. A team that takes examples from its own dev items has to **exclude them from scoring** (not everyone did: [Chapter 5](05-ImprovingTogether.qmd)). Choosing examples is a design decision: easy prototypes or hard boundary cases?
+
+```
+=== WORKED EXAMPLES ===
+[item text]
+Answer: item-07	restricted offer	yes	yes	acknowledgement
+Why: CAR offers a candidate understanding of the child's turn; the child confirms.
+=== END EXAMPLES ===
+```
+
+## P4 · Reason first, then label
+
+P2, but the model first writes one sentence of evidence per item, then gives all labels in one block with the evidence as a sixth column. Does making the reasoning explicit help, when the model already reasons silently? And does the label follow from the stated reason?
+
+```
+1. For each item, first write ONE short sentence quoting the evidence
+   (what T0 does to T-1, and how T+1 responds).
+2. Then, under the heading LABELS, give all labels in a single code block, 6 tab-separated
+   columns: item_id, init_type, understanding, uptake, repair_type, evidence.
+item-01	restricted offer	yes	yes	acknowledgement	CAR supplies the referent for CHI's "that one" and CHI confirms with "yeah".
+```
+
+## D1 · Detection
+
+The codebook again, on raw 80-line excerpts with nothing marked: list every line that is a repair initiation, with its type and one sentence of evidence. One run is one chat, with the five excerpts sent one at a time. Harder, and closer to real annotation: the model has to find the repairs, not only classify them. D2 (optional) adds "be inclusive" or "only clear cases": when would you want the one, and when the other?
+
+## Day 2 · Changes, one at a time
+
+After the error audit, teams tried one change at a time on a quick probe, and were meant to confirm their best version with three full runs (only one team got to it before the freeze):
+
+| Change | How |
+|---|---|
+| **Codebook rule** | P4 with the revised codebook, nothing else changed |
+| **Decision order** | The model works through fixed gates: is it a candidate initiation? does an exclusion apply? which type? what happens in T+1? The evidence names the gate that decided |
+| **Name the rule** | The evidence sentence must name the codebook section checked and why it does or does not apply |
+| **Examples** | A contrast pair that shows a boundary, e.g. an echoed exclamation (not repair) next to an echoed naming word (repetition) |
+
+The decision order, written so human coders can follow it too:
+
+```
+Decision 1. Is it a candidate repair initiation? T0 is by a different speaker from T-1 and has
+  the form of a repair initiation aimed at T-1 (form over intention). If not: not repair. Stop.
+Decision 2. Does an exclusion apply? If yes: not repair, unless in T+1 the OTHER speaker
+  treats T0 as a repair initiation, e.g. by confirming it. Stop.
+Decision 3. Which type? Only for lines that passed 1 and 2.
+Decision 4. What happens next? understanding, then uptake and repair_type from T+1.
+```
+
+The order settles conflicts between rules, which makes it a construct decision, not a formatting one: log it.
+
+## Audit · The LLM checks the experts
+
+One more use, run in a separate chat on Day 2: give the model the codebook and a set of expert-annotated lines, and ask it to flag annotations that seem inconsistent with the written rules, naming the rule. This surfaced places where the experts' practice had drifted from the codebook. Careful, though: asked to find problems, an LLM finds some, its reasons are post hoc, and it never saw the video. Whether the practice or the codebook should change is a human decision.

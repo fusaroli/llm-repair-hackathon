@@ -1,0 +1,40 @@
+---
+title: "Who knows what about repair"
+---
+
+Four kinds of annotator met in the course: the expert coders of the original corpus, the coding scheme itself, the participants as naive annotators, and the LLMs. Each knew something the others didn't, and the interesting moments were the disagreements, because that is where implicit knowledge comes to the surface.
+
+| Source | What it has | What it lacks |
+|---|---|---|
+| Expert annotators | The video and intonation; years of practice and discussion | Much of the practice is unwritten, and it turned out some of it had drifted from the codebook |
+| The coding scheme | Explicit rules, the same for everyone | Gaps and underspecifications in the rules; conflicts between rules; conflicts between rules and practice |
+| Naive annotators (the participants) | The codebook, read fresh; their own sense of conversation | The practice and the video |
+| LLMs | The codebook, applied literally and tirelessly; a default notion of repair when there is no codebook | Anything not in the text; a sense of when a rule should bend |
+
+## Without a codebook, the LLM has its own idea of repair
+
+The first rung of the prompt ladder (P1) gave the model no codebook at all, just the question. It found fewer of the expert repairs than the codebook prompts did, and left more of the look-alikes alone ([Chapter 4](04-TestingTogether.qmd) has the numbers): a narrower, more everyday notion of repair than the expert annotators'. Our codebook counts anything with the *form* of a repair initiation, whether or not anyone was actually confused ("form over intention"). Once the model had it, it found more repairs, and it also started calling echoes repairs. The codebook widened the construct, and that had a cost.
+
+## The participants coded like the model
+
+In the blind calibration on Day 1 the participants marked about 15 initiations each (7 to 21), like the more inclusive of the two original coders (15), not the stricter one (7). Nine of the 16 of us who coded marked an echo followed by a continuation that neither coder had marked, which is exactly the pattern the model enacts. Across the board, the models agreed with the participants more than with the experts. Part of that is the video, which the experts had and nobody else did. But a large part is that the written codebook and the experts' practice had drifted apart, and only people who had coded for years knew where.
+
+## Where the errors come from
+
+The codebook prompts (P2–P4) produced 465 wrong labels, counting each run separately, 348 of them on 49 items that most runs got wrong. I classified those items one by one (my reading, open to argument), and each cause points to someone's missing knowledge:
+
+| Cause | Share | Notes |
+|---|---|---|
+| Practice vs. codebook | 27% | The experts code against a written rule, consistently; the model follows the rule |
+| Not in the text | 20% | The experts are using intonation, pointing, or what was heard behind `xxx` |
+| Genuinely ambiguous | 13% | Both readings are defensible |
+| Codebook gap | 12% | The codebook has no rule or underspecified rules |
+| Model error | 2% | The model misreads a line or ignores a clear rule |
+| Coding slip | – | An expert misapplied a clear rule once. One of the 49 items, counted under practice vs. codebook, once the scheme's author told us it was a slip |
+| Scattered run-to-run noise | 25% | Errors outside the 49 hard items, mostly on the repetition vs. not-repair boundary |
+
+## The LLM can audit the experts
+
+The model can also be turned around. On Day 2, given the codebook and a set of expert-annotated lines, it flagged annotations that seemed inconsistent with the written rules, and named the rule. This surfaced places where the practice had drifted from the codebook. Humans need to decide whether the practice or the codebook should change, with an impact on the construct.
+
+So almost none of the errors was a simple model error. Most were decisions someone had to make: change the rule or defend it, send the item to someone with the recording, or report it as ambiguous. That is the friction I was after.

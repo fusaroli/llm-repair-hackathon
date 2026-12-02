@@ -1,0 +1,29 @@
+
+# LLMs as cognitive friction {.unnumbered}
+
+For people annotating corpora, say identifying conversational repairs, LLMs might seem a gift from the heavens. No more sweating forever on closely reading transcript after transcript, defining coding schemes and in the best possible world training student assistants, checking and rechecking their annotations, and adjusting their training. We could just prompt the LLM with a description of the phenomenon to code and set it loose. The LLM doesn't tire, is fast, and can annotate one transcript after the other till it's done. In other words, LLMs could reduce the cognitive friction of reading the transcript and thinking through what a repair is and is not, and the challenges that every new transcript offers to our constructs and annotation practices.
+
+Since I am the person I am, I wanted to coordinate a workshop to do exactly the opposite. Poring over transcripts can be tedious, and yet the resistances of the data teach us much. Could we add an LLM-in-the-loop to actually add friction, in strategic ways, to improve the way we think about repairs and our understanding of the data? What happens to our understanding of a construct, and of how we measure it, when an LLM enters the coding process? An LLM that applies a codebook literally is a good sparring partner. Where it disagrees with the codebook, the expert annotators or ourselves, something implicit comes to light: an unwritten rule, a gap in the scheme, a case the text cannot decide. Scaling up is a side question that comes last: once we know how the model works and where it is blind, its errors could be actually built into the measurement model of our estimands, instead of just calculating an intercoder reliability index and leaving it at that.
+
+Here you get my notes on the process, what I learned and the materials to organize something similar. 
+
+
+## How the notes are organised
+
+**Part I — The course.** The case, the approach, the course map, and the two days module by module ([Chapter 1](01-TheCourse.qmd)).
+
+**Part II — What we learned.** Five insights, one chapter each:
+
+- annotations and their constructs are fuzzy ([Chapter 2](02-FuzzyConstructs.qmd));
+- experts, coding schemes, naive annotators and LLMs know different things ([Chapter 3](03-ImplicitKnowledge.qmd));
+- testing the LLM and testing our understanding of the construct is one job, all the way to the estimand ([Chapter 4](04-TestingTogether.qmd));
+- improving the LLM and improving our understanding go together ([Chapter 5](05-ImprovingTogether.qmd));
+- an LLM in the loop needs design, not a κ threshold ([Chapter 6](06-LLMInTheLoop.qmd)).
+
+**Part III — Running it yourself.** The codebook, the prompt ladder, the readings, and what you need and what we would change to run it again ([Chapters 7–10](07-Codebook.qmd)).
+
+**The slides** of both days are [here as a PDF](slides/repair-hackathon-slides-public.pdf), including the three guest talks by Jessica Clarke Rasmussen (coding schemes), Kasper Fyhn (traditional NLP) and Yngwie Asbjørn Nielsen (prompting LLMs). This is a public version: the participant list and the slides built on real transcript examples are left out, and the dialogue examples in the talks are replaced with invented ones. The same goes for these notes: no transcripts, items or expert annotations from the corpus, every dialogue example invented, all results aggregates.
+
+## About these notes
+
+These notes collect the materials and insights from a two-day PhD hackathon at Aarhus University (18 and 25 November 2026). Seventeen participants (PhD students and researchers from linguistics, sociology, anthropology, cognitive science and NLP, plus three BSc students as observers) used large language models to annotate conversational repair in the conversations of autistic and non-autistic children with their caregivers.

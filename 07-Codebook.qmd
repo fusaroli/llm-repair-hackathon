@@ -1,0 +1,177 @@
+---
+title: "Codebook v0"
+subtitle: "Other-initiated repair in adult–child conversation"
+invented-examples: true
+---
+
+This is the codebook the participants started from: the same text for human coders and for the LLM. I built it from the project's coding scheme, the original coders' instructions and their coded examples. The teams revised it on Day 2 ([Chapter 5](05-ImprovingTogether.qmd) has what they changed), and in a next version I would have participants write their own first and compare it with this one at the end.
+
+::: {.callout-note}
+**All dialogue examples below are invented** to show the same structures; the originals come from the (non-public) corpus. `CHI` is the child, `CAR` the caregiver; **bold** marks the T0 speaker.
+:::
+
+## 1. What we are coding
+
+**Other-initiated repair (OIR)** is a sequence in which one speaker signals that something in the **other** speaker's prior turn needs fixing: it was not heard, not understood, or is treated as wrong or incomplete. This invites the other speaker to fix it.
+
+| Turn | Who | What it is |
+|---|---|---|
+| **T-1** | Speaker A | The *trouble source*: the turn that is (treated as) problematic |
+| **T0** | Speaker B (≠ A) | The *repair initiation*: signals the trouble |
+| **T+1** | Usually speaker A | The *repair*, i.e. the response to T0. It may be missing. |
+
+Everything is recorded on the T0 row: the type of initiation, whether the initiator understood T-1, whether T0 is taken up in T+1, and the type of repair.
+
+**General rules**
+
+- **Different speakers.** T-1 and T0 must come from different speakers. Same speaker means self-repair, which is not coded.
+- **Locality.** T-1, T0 and T+1 must immediately succeed each other. If the trouble source is far back, do not code.
+- **Turns vs. lines.** A *turn* is all consecutive lines by one speaker, so T-1 is the other speaker's last turn. It is usually the line just above T0, but can be two lines up when the T0 speaker's turn is split: CHI: *xxx* → CAR: *oh* → **CAR**: *what* → CHI: *blanket*.
+- **What the transcripts leave out.** Lines that only described an action were removed, so a T-1 can be an invisible gesture. Don't reject a clear initiation only because the line above has the same speaker.
+- **Form over intention.** Include any turn that takes the form of a repair initiation, even if not caused by a real misunderstanding (baited repairs, play, language-learning scaffolds, checks). Whether the initiator actually understood is recorded separately in `understanding`.
+- **Both speakers.** Both children (CHI) and caregivers (CAR) can initiate repair. Code both.
+- **Overlapping roles.** A line can have two roles, e.g. a T+1 that is itself the T-1 of a new sequence, or a T+1 that responds with a counter-initiation.
+- **Verbal + non-verbal cues.** If an initiation includes speech plus non-verbal cues, code it in its verbal category. Only code `non-verbal` when there is no utterance.
+- **`xxx` = unintelligible speech.** A frequent trouble source, but `xxx` alone is not a code.
+- **When in doubt, look at T+1.** How the other speaker responds is the best evidence of what T0 did.
+
+## 2. T0: type of initiation (pick one), then subtype
+
+### 2.1 `open initiation`
+
+Signals trouble with T-1 without pointing to a specific part, leaving the whole of T-1 open to repair.
+
+- **question word**: standalone open question words: *what?*, *huh?*, *hmm?*, *what did you say?*
+
+  > CHI: *I make it go round* → **CAR**: *huh* → CHI: *I make it go round*\
+  > CHI: *this* → **CAR**: *huh* → CHI: *spoon*
+
+  Exceptions:
+
+  1. *Baited repairs*: T-1 baits the listener (*guess what I found?* → *what?*; *look what I got* → *what?*). Here *what?* asks about a specific unexpressed referent: code `restricted request`.
+  2. *Attention calling* (not repair): *what?* in response to a summons (CAR: *hey Sam* → CHI: *what* → CAR: *look at this puzzle*) is **not repair**.
+
+- **non-verbal**: trouble signals with no speech (shoulders up, head forward, eyebrows). Mostly visible on video only.
+- **other**: explicit statements of non-understanding (*I don't get it*) or non-lexical sounds (*uuuh?*).
+
+### 2.2 `restricted request`
+
+Requests repair by pointing to a specific part or referent of T-1.
+
+- **question word**: targeted wh-questions (*which?*, *where?*, *who?*, *what's that?*), plus *what?* in baited contexts.
+
+  > CHI: *xxx dog* → **CAR**: *what's that*\
+  > CAR: *look what I got* → **CHI**: *what* → CAR: *(shows it)*
+
+- **repetition + question word**: repeats part or all of T-1 and adds a question word to target the troublesome part.
+
+  > CHI: *where's my cup* → **CAR**: *your what*\
+  > CHI: *and a xxx* → **CAR**: *and a what* → CHI: *xxx*
+
+- **other**
+
+### 2.3 `restricted offer`
+
+Identifies the trouble and offers a candidate interpretation or reformulation of T-1 for confirmation.
+
+- **recast**: repeats an erroneous T-1 with changes that mainly fix syntax or morphology.
+
+  > CHI: *she's at Spain* → **CAR**: *oh she's in Spain*\
+  > CHI: *apples too* → **CAR**: *you want apples too* → CHI: *yeah*
+
+- **understanding check**: adds new information about T-1 to check its meaning: a concrete referent for *that one*, verbalising something implied, or frames like *did you mean…?*, *you want me to…?*
+
+  > CHI: *me tired* → **CAR**: *you're tired of the tower game* → CHI: *no*\
+  > CAR: *which one do you want* → CHI: *that one* → **CAR**: *the train* → CHI: *yeah*
+
+  *Boundary rule:* repetitions with no new elements are `repetition`, not `understanding check`, even if they sound questioning.
+
+- **alternative answer**: offers two or more candidates, usually linked by *or*.
+
+  > CHI: *it's a hat* → **CAR**: *a hat, or is it a bowl* → CHI: *hat*\
+  > CHI: *mhm* → **CAR**: *yes or no* → CHI: *yes*
+
+- **other**
+
+### 2.4 `repetition`
+
+Repeats T-1, in whole or in part, in the form of a repair initiation. Minor deictic shifts (*I* ↔ *you*) are allowed.
+
+- **full repetition**: CHI: *again* → **CAR**: *again* → CHI: *yeah*
+- **partial repetition**: CHI: *one two three four* → **CAR**: *four* → CHI: *three*
+- **expanded repetition**: repeats all or part of T-1 with minor added words (typically *oh*).
+
+  > CHI: *the garden* → **CAR**: *oh in the garden*\
+  > CHI: *you have to clap so I can jump* → **CAR**: *okay, I have to clap so you can jump* → CHI: *yeah*
+
+  *Boundary rule:* if only one or two words are repeated and many more are added, code `restricted offer` (understanding check).
+
+- **other**
+
+**Exclusion rules for repetitions (do not code as repair):**
+
+1. Repetitions with flat or falling intonation, when marked. (These transcripts have no intonation marks, so this rule cannot be applied from the text.)
+2. Repetitions that include closing or acceptance words: *okay*, *right*, *alright*.
+3. Repetitions where the speaker immediately continues with something unrelated to T-1, without leaving space for a reply.
+
+**Exclusions can be overridden** when the repetition has questioning intonation (when marked) or the other speaker treats it as an initiation in T+1, e.g. by confirming it. The *okay, I have to clap…* → *yeah* example above is coded.
+
+### 2.5 `other` (write what it is)
+
+- **correction**: explicit corrections (*no, it's not X, it's Y*), phonetic, morphosyntactic, lexical or pragmatic.
+
+  > CHI: *cat* → **CAR**: *that's a fox, sweetie* → CHI: *cat*\
+  > CHI: *bananas* → **CAR**: *that's not a banana*
+
+- **other**: any other format, e.g. re-asking an earlier question after an unsatisfactory answer: CAR: *how many* → CHI: *ten* → **CAR**: *how many*. The trouble source is still T-1 (the answer).
+
+## 3. T0: does the initiator understand T-1? (`yes` / `no` / `unclear`)
+
+Core question: **did the T0 speaker hear the words said in T-1?** Be conservative: `unclear` whenever evidence is absent or conflicting. It is the most common answer; a transcript rarely gives enough evidence for a confident `yes` or `no`.
+
+- **`yes`**: recasts, corrections and alternative answers suggest T-1 was understood; full repetitions suggest it was heard. Context: *oh* before a repetition, the T0 speaker going straight on, surprise, play-acting, laughing.
+- **`no`**: open initiations often go with `no`; a partial repetition can signal that part of T-1 was not heard, but needs other evidence (an `xxx` in T-1, T+1 supplying the missing part). Context: the talk cannot move on until the repair happens.
+- **`unclear`**: conflicting or no clear evidence.
+
+## 4. T+1: is T0 taken up? (`yes` / `no` / `unclear`)
+
+- **`yes`**: the other speaker answers T0 with one of the repair types in §5. A counter-initiation counts only if it addresses T0.
+- **`no`**: no reply (the T0 speaker keeps talking: CHI: *where's my cup* → CAR: *your what* → CAR: *okay let's tidy up*), an unrelated reply (CHI: *do it again* → CAR: *what* → CHI: *look*), or a bare counter-initiation.
+- **`unclear`**: ambiguous.
+
+**Which line is T+1:** the line immediately after T0. If that line is by the T0 speaker, uptake is `no` and repair type `none`, even if the other speaker answers a line later: CHI: *boat* → **CAR**: *boat* → CAR: *it floats* (uptake `no`).
+
+## 5. T+1: type of repair (only if uptake = `yes`; otherwise `none`)
+
+- **`acknowledgement`**: accepts or rejects the candidate in T0 (*yes*, *yeah*, *mhm*, *no*, a nod, or repeating T0 to confirm).
+- **`repetition of T-1`**: **full** (CHI: *I make it go round* → CAR: *huh* → CHI: *I make it go round*) or **partial** (CHI: *can you take off his hat* → CAR: *what* → CHI: *his hat*). A repetition may add only a response word or frame (*yeah*, *I said*).
+- **`modification`**: changes T-1:
+  - **substitution**: replaces a word (CAR: *put it on the shelf* → CHI: *on the what* → CAR: *on the cupboard*)
+  - **elaboration**: adds information such as a reason (CHI: *I go xxx outside* → CAR: *you're going outside* → CHI: *yeah, 'cause I want the ball*)
+  - **specification**: more specific, concrete information (CHI: *can you open this* → CAR: *open what* → CHI: *this box*)
+  - **rephrasing**: same content in different words (CAR: *can you flip it over* → CHI: *over?* → CAR: *turn it upside down*)
+  - **removal**: drops part of T-1
+- **`other`**: any other strategy, e.g. pointing, nodding, showing an object. After a baited *look what…*, the adult often shows the object (invisible here) instead of naming it: that is `other` too.
+
+## 6. Not other-initiated repair (do not code)
+
+- **Self-repair** inside one speaker's turn: *I want the- the blue one*.
+- **Responses to summons**: *hey Sam* → *what?* → *look at this puzzle*.
+- **Excluded repetitions** (§2.4), unless questioning or treated as an initiation in T+1.
+- **New topic-advancing questions**: *and then what happened?*
+- **Ordinary answers and continuers** (*yeah*, *mhm*) that don't target trouble in T-1.
+- **The repair itself** (T+1), unless it also initiates repair.
+
+## 7. Output format for the LLM
+
+**Classification:** in a code block, one line per item, in the order given, five tab-separated columns starting with the item id; labels spelled exactly as in this codebook.
+
+```
+item_id	init_type	understanding	uptake	repair_type
+item-01	repetition	unclear	yes	acknowledgement
+item-02	not repair
+```
+
+`init_type` ∈ {open initiation, restricted request, restricted offer, repetition, other, not repair} · `understanding`, `uptake` ∈ {yes, no, unclear} · `repair_type` ∈ {repetition of T-1, modification, acknowledgement, other, none}
+
+**Detection:** one line per initiation found: `excerpt_id`, `line`, `init_type`, and one sentence of evidence quoting what T0 does to T-1 and how T+1 responds.

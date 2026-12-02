@@ -1,0 +1,72 @@
+---
+title: "Designing the LLM in the loop"
+---
+
+At the end of a course like this, the usual move is to scale up: let the model code the corpus, and put a human somewhere in its loop to check. I prefer to turn the phrase around and talk about the *LLM in the loop*. The research process is human: people set the construct, write and defend the rules, decide what counts as ambiguous and what a result means. The LLM is a tool that enters that process, and the question is what it does to it, and in particular to our thinking about the construct and its measurement.
+
+## Why a κ threshold is not enough
+
+The standard recipe: code a sample by hand, check κ, and if κ is "good enough", let the model do the rest. Our held-out results show why that's not enough.
+
+- **Good κ, biased conclusion.** All four pipelines reached κ 0.61–0.69, and all four shifted the group difference in the same direction ([Chapter 4](04-TestingTogether.qmd#sec-estimand)).
+- **A second pipeline is not an independent check.** The pipelines agreed with each other (Fleiss κ 0.77, 62% of items unanimous, the closest pair at 0.90) more than with the experts, and seven items were wrong in all four.
+- **The model's uncertainty helps, but not enough.** Items where the three runs split were wrong 62% of the time, unanimous items 19%. Yet 45% of all wrong labels were unanimous: a workflow that only sends split items to a human never sees almost half the errors.
+- **Percent agreement is close to meaningless.** Repairs are about 2% of lines, so a model that never says "repair" agrees 98% of the time.
+
+## What an LLM can do to a research process
+
+Three quite different things. It can *remove friction*: speed and scale. That's the use everyone expects, and the one that needs the most safeguards. It can *add friction*: disagreements that force implicit decisions into the open. That's how we mostly used it in the course, as a sparring partner that applies the codebook literally ([Chapter 3](03-ImplicitKnowledge.qmd)). And it can *make a conceptualisation explicit*: rules, quotes and reasons that can be checked and argued with. A good design puts the friction where a decision has to be made, and still measures the errors nobody looks at.
+
+## The design exercise
+
+In the last part of Day 2 each team designed a workflow, for this project's question or for one from their own research, and tested it on the errors of the day. I gave them three questions to start from. What does the model do alone, if anything? What sends an item to a human (or to another LLM), and what do they see? How would you know it works, including the errors nobody looks at?
+
+## A map instead of a list
+
+In class I started from a list of five architectures (screen, route, verify, escalate, audit). Looking back, the list was loopy. I'd rather place designs along two dimensions: how much is left to the LLM, and how much cognitive friction the human gets, from approving the model's label to judging independently and having to resolve the disagreement.
+
+![The map: six designs placed by how much is left to the LLM (x) and how much friction the human gets (y), with the automation-bias zone at the bottom right and the two designs from the discussion in green.](images/llm_map.png){fig-alt="A map with 'more left to the LLM' on the horizontal axis and 'more friction for the human' on the vertical axis. Top left: sparring partner. Then audit, route, propose and verify (low friction, in the automation-bias zone), screen (bottom right, in the zone), hidden negatives (above screen, more friction), spot-check (top right). A dashed arrow from sparring partner to spot-check shows one team's design, alignment then supervised autonomy. Items whose evidence is not in the text are off the map and go to a human by rule."}
+
+The bottom right is the danger zone: much is delegated, and the human only approves. That's where automation bias lives. Two designs from the discussion move out of it.
+
+## Two designs from the discussion
+
+The first is my own proposal from the closing discussion: *hidden negatives*. When an LLM screens for candidates and humans adjudicate them, the humans only ever see what the model flagged. Its misses never come back, and reviewing flags measures precision, not recall. So mix a random share of the LLM's *negatives* into the review queue, unmarked. Reviewers can no longer relax into "the LLM already said yes", and the repairs they find among the hidden negatives estimate the miss rate. Two practical notes. Size it as a share of the queue, not of all negatives: in detection the model flagged about 7% of lines, so 20% of the negatives would triple the work. And since misses are rare, stratify the hidden sample toward likely misses (lines with *what*, *huh*, repeated words, `xxx`) and weight back.
+
+The second is one team's design, *alignment first, then supervised autonomy*, which moves along the map over time:
+
+![One team's diagram: an alignment phase (human expert and LLM code the same random sample blind, compare, refine the codebook until agreement reaches a threshold on unseen samples), then supervised autonomy (the LLM codes the next batch, a human spot-checks it blind, the batch is validated, and falling below the threshold sends the workflow back to alignment).](images/team_design.png){fig-alt="Slide with a team's flow diagram on the left: corpus, codebook, then an alignment loop (random sample, human and local LLM coding independently and blind, compare and discuss, agreement of at least 90 percent on unseen samples, otherwise refine codebook and examples), then supervised autonomy (LLM codes next batch, human blind spot-check, validate and approve batch, back to alignment below threshold), ending in a validated coded corpus with an audit trail. On the right, three cards: what it gets right, and two questions about the threshold and about negatives."}
+
+It gets a lot right: independent blind coding, blind spot-checks, a way back to alignment, and an audit trail as a product. I'd ask two things of it. First, agreement ≥ 90% *on what*? Percent agreement is close to meaningless here (see above), so the threshold should be on κ, per group and speaker, or on the estimate the study cares about. Second, do the spot-checks include the LLM's negatives?
+
+## Each design has a typical failure
+
+Every position on the map has its own way of going wrong, and a safeguard that goes with it:
+
+![Table of designs from least to most left to the LLM, each with its typical failure and a safeguard.](images/failures_safeguards.png){fig-alt="Table. Sparring partner: you drift toward the LLM's reading; code blind first and keep an independent reference set. Audit: the auditor has no video and can share the coder's bias; validate the audit's precision and recall. Propose and verify: plausible explanations invite approval; the human judges first. Route: stability is not accuracy, 45 percent of held-out errors were unanimous; randomly audit unanimous items, stratified by group. Screen: misses never reach a human; hidden negatives. Spot-check: overall agreement is inflated at low prevalence; stratify and threshold on kappa or the group estimate. Off the map: the model is confident without the deciding cue; route by rule."}
+
+## Three more loops
+
+The discussion went beyond routing items to humans, toward loops more interesting than "LLM codes, human checks":
+
+![Three cards: getting uncertainty out of the LLM, scripts around the LLM, and LLMs in a loop with LLMs.](images/more_loops.png){fig-alt="Three cards. One: get uncertainty out of the LLM: three-run splits, a confidence column, hedges, abstention; use it to grade flags for human coders or as a predictor in the measurement model; on the held-out set split items were wrong 62 percent of the time, unanimous 19 percent, yet 45 percent of errors were unanimous. Two: scripts around the LLM: code does format and cheap rule checks, checks whether P4 quotes are in the window and the cited rule matches the label, and sends failures back to the LLM; scripts check form, not meaning. Three: LLMs in a loop with LLMs: a builder drafts the codebook, a critic called the Sarcasmatron attacks every rule, back and forth; humans pick the examples, set the stopping rule and read the exchange; risk: LLMs converge on what LLMs agree on."}
+
+*Uncertainty from the LLM.* Three-run splits, a confidence column, hedges, abstentions. They can grade the flags a human coder sees (order the queue, show the grade rather than the label), or enter a joint measurement model as a predictor of the LLM's sensitivity and specificity (Gautheron et al., 2026; Dawid & Skene, 1979: see [Chapter 9](09-Readings.qmd)). They can't replace a random audit.
+
+*Scripts around the LLM.* Code can do the boring, cheap checks: format, label lists, item ids, "does T0 repeat T-1?", "is there `xxx`?", "is the quoted evidence actually in the window?". Failures go back to the LLM with the reason. Scripts check form, not meaning, but they free the humans to think about meaning.
+
+*LLMs in a loop with LLMs.* A builder drafts the codebook from examples, and a critic (the *Sarcasmatron*) attacks every rule, back and forth until a draft holds. Then apply it, score it, propose edits, and back to the critic. The exchange is a written record of every decision: friction a human can read. The risk is convergence on what LLMs agree on (our frozen pipelines already agreed more with each other than with the experts), so keep a held-out set the loop never sees.
+
+## And scaling up?
+
+Scaling is a side question, and it comes last. Once the LLM's blind spots are known, its labels can feed the analysis without being taken at face value. Code an independent random sample by hand, blind to the model, including the model's negatives and unanimous items, stratified by group and speaker. Estimate the model's sensitivity and specificity per group on that sample, with their uncertainty (the model's own uncertainty can enter as a predictor). Then build those error rates into the measurement model of the group comparison, instead of correcting afterwards or trusting a κ threshold (Gautheron et al., 2026; Egami et al., 2023: see [Chapter 9](09-Readings.qmd)).
+
+## Three principles for any design
+
+*Preserve independent validation.* Targeted review fixes selected cases; only a blind random sample, including negatives and unanimous cases, estimates error rates. Reviewing after seeing the model's label is not independent corroboration.
+
+*Separate ambiguity from construct problems.* A disagreement can be a slip, legitimate variation, or a sign that the codebook is inadequate. LLMs can audit rule consistency; they cannot establish construct validity.
+
+*Validate against the estimand.* High overall agreement can hide differential error across groups, speakers or unintelligible speech. Check whether the residual errors move the comparison you care about.
+
+The goal of annotation is not to maximise agreement with a reference set. It's to produce defensible measurements for scientific inference, and to understand what we are measuring along the way.

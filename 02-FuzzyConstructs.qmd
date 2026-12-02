@@ -1,0 +1,35 @@
+---
+title: "Fuzzy annotations, fuzzy constructs"
+---
+
+Before asking how well an LLM codes repair, I wanted us to ask how well people do. Human annotations might be called the "gold standard", but they are inherently noisy and biased, and understanding that is a crucial step before asking a computer program to replicate their patterns.
+
+The notion of "conversational repair" is interesting. Repair happens when the recipient of a message signals a problem hearing or understanding what was said, and the speaker then 'fixes' it. Traditionally, it is identified as "anything that the interlocutor treats as a repair".
+
+However, this definition is problematic for our corpus:
+
+* Coders don't always agree on what counts as "being treated as repair"
+
+* Children have to learn to treat it as repair: how do we code their attempts as they develop their conversational skills?
+
+* Focusing on function highlights that things that look and behave like repair might be doing something different in child-caregiver conversation: scaffolding language development (e.g. corrections, recasts and expansions), scaffolding social development (e.g. rephrasing more politely), etc.
+
+* Focusing on form highlights that forms are not stable and well established in the corpus
+
+* So a realistic annotation procedure cannot rely purely on form or purely on function, and puts us firmly in "hermeneutic circle" land. Ain't it fun? However, the codebook has to put emphasis on the form.
+
+The original corpus was coded by trained annotators who had the video. On 39 double-coded sessions (about 24,600 lines), they agreed on which lines are repair initiations at κ = 0.42. Once both had found the same initiation, they agreed on its type at κ = 0.73 (158 sequences). On the calibration excerpts we used on Day 1, one coder marked 15 initiations and the other 7, and they shared 6. Two trained people, the same transcript, the same scheme, and less than half overlap.
+
+## The human ceiling is a caregiver ceiling
+
+Almost all of that agreement is about caregivers' initiations. On children's initiations the two coders barely overlapped. This matters for the research question: children's initiations are a smaller share of all initiations in autistic sessions (7%) than in non-autistic ones (13%). A comparison centred on the children therefore rests on exactly the labels we can trust least.
+
+## Some items have no right answer
+
+When we went through the model's errors ([Chapter 3](03-ImplicitKnowledge.qmd)), about one in eight fell on items where both readings are defensible, and where the experts themselves had coded the same structure both ways. A quarter more were run-to-run noise, mostly on one boundary: is an echo a repetition, or not a repair at all? These are not failures of the model. They are the edges of the construct showing through.
+
+## The reference is itself a measurement
+
+So "agreement with the expert annotations" means agreement with one reading of the construct, made with the video, by people whose practice had evolved over years of coding. It is not ground truth. If an LLM finds child repairs the coders didn't, is that a false alarm or a missed repair? κ cannot tell you; only going back to the construct can ([Plank, 2022](https://aclanthology.org/2022.emnlp-main.731)). 
+
+This is the first place where the LLM earns its keep as friction: its disagreements keep sending you back to the question of what repair is.

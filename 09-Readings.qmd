@@ -1,0 +1,74 @@
+---
+title: "Readings"
+subtitle: "Five core readings and optional ones, with guiding questions"
+invented-examples: true
+---
+I asked participants to read the five core texts before Day 1 (about four hours in total): one pair on repair as a construct, one pair on LLMs as annotation instruments, and one on why disagreement is data. The optional ones are for depth, or for specific roles in a team. Each reading comes with the guiding questions the participants got.
+
+## Core
+
+### A. Repair: the construct
+
+1. **Dingemanse, M., Roberts, S. G., Baranova, J., Blythe, J., Drew, P., Floyd, S., … Enfield, N. J. (2015).** Universal principles in the repair of communication problems. *PLOS ONE, 10*(9), e0136100. https://doi.org/10.1371/journal.pone.0136100 (open access)
+   - *Guiding questions:* What are the three basic types of repair initiator, and why do speakers prefer the most specific one available? How often does repair happen? What would you expect to change when one participant is 2 years old, or 5, or 10?
+
+2. **Clark, E. V. (2020).** Conversational repair and the acquisition of language. *Discourse Processes, 57*(5–6), 441–459. https://doi.org/10.1080/0163853X.2020.1719795
+   - *Guiding questions:* How do adults' repair initiations work as feedback for children? Our coding scheme counts an adult reformulation as repair even when the adult clearly *understood* the child ("form over intention"), and codes understanding in a separate field. Why is that useful for studying acquisition, and what does it cost? (`understanding` is our hardest field: even trained coders agree poorly on it.)
+
+### B. LLMs as annotation instruments
+
+3. **Törnberg, P. (2024).** Best practices for text annotation with large language models. *Sociologica, 18*(2), 67–85. https://doi.org/10.6092/issn.1971-8853/19461
+   - *Guiding questions:* Which of the practices can we actually follow with a *conversational* interface like Copilot (no temperature, changing models)? What should we report?
+
+4. **Halterman, A., & Keith, K. A. (2025).** Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. arXiv:2407.10747. *Read the main text (pp. 1–22); the appendices are optional.*
+   - *Guiding questions:* What does it mean to "prepare a codebook for both humans and LLMs"? Which of their five stages map onto our two days? What kinds of errors do LLMs make when following a codebook?
+
+### C. Disagreement is data
+
+5. **Plank, B. (2022).** The "problem" of human label variation: On ground truth in data, modeling and evaluation. *Proceedings of EMNLP 2022*, 10671–10682. https://aclanthology.org/2022.emnlp-main.731
+   - *Guiding questions:* When two trained coders disagree on whether *CAR: more* is a repair, is one of them wrong? What should count as "expert annotation" for evaluating an LLM?
+
+## Optional
+
+**Where our data come from**
+
+- Connecticut Autism and Language Lab (n.d.). *Connect Project.* University of Connecticut. https://autismlanguagelab.psychology.uconn.edu/home-2/ready-to-connect-project/. A teen corpus considered for a transfer test (dropped): autistic and non-autistic adolescents getting to know each other over Zoom. No paper yet.
+
+- Fusaroli, R., Weed, E., Fein, D., & Naigles, L. (2019). Hearing me hearing you: Reciprocal effects between child and parent language in autism and typical development. *Cognition, 183*, 1–18. https://doi.org/10.1016/j.cognition.2018.10.022. The 2–5yo corpus used in the course: autistic and typically developing children and their caregivers, followed over six visits.
+
+- Cox, C., Fusaroli, R., Nielsen, Y. A., Cho, S., Rocca, R., Simonsen, A., … Parish-Morris, J. (2025). Social context matters for turn-taking dynamics: A comparative study of autistic and typically developing children. *Cognitive Science, 49*, e70124. https://doi.org/10.1111/cogs.70124 (open access). An 8–16yo corpus considered for a transfer test (dropped): children in conversation with an adult over the phone.
+
+**Repair in more depth**
+
+- Kendrick, K. H. (2015). Other-initiated repair in English. *Open Linguistics, 1*, 164–190. https://doi.org/10.2478/opli-2014-0009 (open access). The best fine-grained catalogue of formats, including things that *look like* repair but that he treats as doing something else (surprise, jokes, pre-disagreements). Compare with our "form over intention" rule: which of his non-repairs would our scheme count?
+
+- Schegloff, E. A., Jefferson, G., & Sacks, H. (1977). The preference for self-correction in the organization of repair in conversation. *Language, 53*(2), 361–382. The classic.
+
+- Klein, W. (2021). Managing trouble spots in conversation: Other-initiated repair elicitations produced by a bilingual youth with autism. *Pragmatics, 31*(2), 225–249. https://doi.org/10.1075/prag.19042.kle (open access). Repair initiated *by* an autistic youth in family conversation.
+
+**Computational approaches to repair and child language**
+
+- Ngo, A., Rollet, N., Pelachaud, C., & Clavel, C. (2025). "Mm, Wat?" Detecting other-initiated repair requests in dialogue. *Proceedings of EMNLP 2025*, 22926–22939. https://aclanthology.org/2025.emnlp-main.1168. A supervised, multimodal detector (text + prosody). What does prosody give that our transcripts don't?
+
+- Nikolaus, M., Agrawal, A., Kaklamanis, P., Warstadt, A., & Fourtassi, A. (2024). Automatic annotation of grammaticality in child-caregiver conversations. *LREC-COLING 2024*. arXiv:2403.14208. A complete coding scheme → human agreement → model → corpus-scale pipeline for 2–5-year-olds, fine-tuned rather than prompted.
+
+**What LLM labels do to your conclusions** 
+
+- Baumann, J., Röttger, P., Urman, A., Wendsjö, A., Plaza-del-Arco, F. M., Gruber, J. B., & Hovy, D. (2025). Large language model hacking: Quantifying the hidden risks of using LLMs for text annotation. arXiv:2509.08825. Main text pp. 1–35 (the PDF is 97 pages with appendices). *We reproduced a small version of this on Day 2 (see [Chapter 4](04-TestingTogether.qmd#sec-estimand)).*
+
+- Egami, N., Hinck, M., Stewart, B. M., & Wei, H. (2023). Using imperfect surrogates for downstream inference: Design-based supervised learning for social science applications of large language models. *NeurIPS 2023.* Why 85% accuracy can still give you a biased ASD-vs-TD comparison, and how a small expert-annotated sample fixes it.
+
+- Gautheron, L., Kidd, E., Malko, A., Lavechin, M., & Cristia, A. (2026). Classification errors distort findings in automated speech processing: Examples and solutions from child-development research. *Behavior Research Methods, 58*(6), 168. Preprint: arXiv:2508.15637 (open access). Main text pp. 1–35. Same problem, child-language data: automatic labels shrank the sibling effect on adult input by 20–80%. Their fix builds the classifier's errors (and multiple annotations) into a Bayesian model, instead of correcting afterwards.
+
+**Ambiguity**
+
+- Dingemanse, M. (2020). Why language remains the most flexible brain-to-brain interface. *Aeon*, August 2020. https://doi.org/10.5281/zenodo.4014750 (open access, short). Why the slippery edge of phenomena like repair is also a source of flexibility in interaction.
+
+- Birhane, A. (2021). The impossibility of automating ambiguity. *Artificial Life, 27*(1), 44–61. https://doi.org/10.1162/artl_a_00336. The academic case for why ambiguity resists automation.
+
+## Also cited in the slides and these notes
+
+- Dawid, A. P., & Skene, A. M. (1979). Maximum likelihood estimation of observer error-rates using the EM algorithm. *Journal of the Royal Statistical Society, Series C, 28*(1), 20–28. The classic model of several fallible coders and a hidden true label.
+- Parasuraman, R., & Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. *Human Factors, 52*(3), 381–410. Automation bias.
+- Buçinca, Z., Malaya, M. B., & Gajos, K. Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. *Proceedings of the ACM on Human-Computer Interaction, 5*(CSCW1), 188. Why the human should judge before seeing the model's label.
+- Röttger, P., Vidgen, B., Hovy, D., & Pierrehumbert, J. B. (2022). Two contrasting data annotation paradigms for subjective NLP tasks. *Proceedings of NAACL 2022*, 175–190. Prescriptive vs. descriptive annotation.
