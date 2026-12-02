@@ -1,0 +1,7 @@
+/* only the course-map cards; everything else is plain cosmo, as in the Advanced Cognitive Modeling notes */
+.station-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0.6rem 0 1.4rem; }
+.station { border: 1px solid #dee2e6; border-radius: 6px; padding: 10px 12px; }
+.station .n { font-weight: 600; }
+.station .do { font-size: 0.9rem; }
+.station .get { font-size: 0.85rem; color: #6c757d; font-style: italic; }
+.day-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6c757d; margin-top: 1rem; }

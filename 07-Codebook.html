@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Codebook v0 – Qualitative coding schemes meet language models</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./08-PromptLadder.html" rel="next">
+<link href="./06-LLMInTheLoop.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-27c261d06b905028a18691de25d09dde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-Codebook.html">Part III — Running it yourself</a></li><li class="breadcrumb-item"><a href="./07-Codebook.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Codebook v0</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Qualitative coding schemes meet language models</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/fusaroli/llm-repair-hackathon" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LLMs as cognitive friction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — The course</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-TheCourse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">How the course worked</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — What we learned</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-FuzzyConstructs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Fuzzy annotations, fuzzy constructs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-ImplicitKnowledge.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Who knows what about repair</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-TestingTogether.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Testing the LLM, testing our understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-ImprovingTogether.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Improving the LLM, improving our understanding</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-LLMInTheLoop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Designing the LLM in the loop</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — Running it yourself</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-Codebook.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Codebook v0</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-PromptLadder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The prompt ladder</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-Readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Readings</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-RunningItAgain.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Running it again</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-we-are-coding" id="toc-what-we-are-coding" class="nav-link active" data-scroll-target="#what-we-are-coding"><span class="header-section-number">7.1</span> 1. What we are coding</a></li>
+  <li><a href="#t0-type-of-initiation-pick-one-then-subtype" id="toc-t0-type-of-initiation-pick-one-then-subtype" class="nav-link" data-scroll-target="#t0-type-of-initiation-pick-one-then-subtype"><span class="header-section-number">7.2</span> 2. T0: type of initiation (pick one), then subtype</a>
+  <ul class="collapse">
+  <li><a href="#open-initiation" id="toc-open-initiation" class="nav-link" data-scroll-target="#open-initiation"><span class="header-section-number">7.2.1</span> 2.1 <code>open initiation</code></a></li>
+  <li><a href="#restricted-request" id="toc-restricted-request" class="nav-link" data-scroll-target="#restricted-request"><span class="header-section-number">7.2.2</span> 2.2 <code>restricted request</code></a></li>
+  <li><a href="#restricted-offer" id="toc-restricted-offer" class="nav-link" data-scroll-target="#restricted-offer"><span class="header-section-number">7.2.3</span> 2.3 <code>restricted offer</code></a></li>
+  <li><a href="#repetition" id="toc-repetition" class="nav-link" data-scroll-target="#repetition"><span class="header-section-number">7.2.4</span> 2.4 <code>repetition</code></a></li>
+  <li><a href="#other-write-what-it-is" id="toc-other-write-what-it-is" class="nav-link" data-scroll-target="#other-write-what-it-is"><span class="header-section-number">7.2.5</span> 2.5 <code>other</code> (write what it is)</a></li>
+  </ul></li>
+  <li><a href="#t0-does-the-initiator-understand-t-1-yes-no-unclear" id="toc-t0-does-the-initiator-understand-t-1-yes-no-unclear" class="nav-link" data-scroll-target="#t0-does-the-initiator-understand-t-1-yes-no-unclear"><span class="header-section-number">7.3</span> 3. T0: does the initiator understand T-1? (<code>yes</code> / <code>no</code> / <code>unclear</code>)</a></li>
+  <li><a href="#t1-is-t0-taken-up-yes-no-unclear" id="toc-t1-is-t0-taken-up-yes-no-unclear" class="nav-link" data-scroll-target="#t1-is-t0-taken-up-yes-no-unclear"><span class="header-section-number">7.4</span> 4. T+1: is T0 taken up? (<code>yes</code> / <code>no</code> / <code>unclear</code>)</a></li>
+  <li><a href="#t1-type-of-repair-only-if-uptake-yes-otherwise-none" id="toc-t1-type-of-repair-only-if-uptake-yes-otherwise-none" class="nav-link" data-scroll-target="#t1-type-of-repair-only-if-uptake-yes-otherwise-none"><span class="header-section-number">7.5</span> 5. T+1: type of repair (only if uptake = <code>yes</code>; otherwise <code>none</code>)</a></li>
+  <li><a href="#not-other-initiated-repair-do-not-code" id="toc-not-other-initiated-repair-do-not-code" class="nav-link" data-scroll-target="#not-other-initiated-repair-do-not-code"><span class="header-section-number">7.6</span> 6. Not other-initiated repair (do not code)</a></li>
+  <li><a href="#output-format-for-the-llm" id="toc-output-format-for-the-llm" class="nav-link" data-scroll-target="#output-format-for-the-llm"><span class="header-section-number">7.7</span> 7. Output format for the LLM</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-Codebook.html">Part III — Running it yourself</a></li><li class="breadcrumb-item"><a href="./07-Codebook.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Codebook v0</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Codebook v0</span></h1>
+<p class="subtitle lead">Other-initiated repair in adult–child conversation</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This is the codebook the participants started from: the same text for human coders and for the LLM. I built it from the project’s coding scheme, the original coders’ instructions and their coded examples. The teams revised it on Day 2 (<a href="./05-ImprovingTogether.html">Chapter 5</a> has what they changed), and in a next version I would have participants write their own first and compare it with this one at the end.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>All dialogue examples below are invented</strong> to show the same structures; the originals come from the (non-public) corpus. <code>CHI</code> is the child, <code>CAR</code> the caregiver; <strong>bold</strong> marks the T0 speaker.</p>
+</div>
+</div>
+<section id="what-we-are-coding" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="what-we-are-coding"><span class="header-section-number">7.1</span> 1. What we are coding</h2>
+<p><strong>Other-initiated repair (OIR)</strong> is a sequence in which one speaker signals that something in the <strong>other</strong> speaker’s prior turn needs fixing: it was not heard, not understood, or is treated as wrong or incomplete. This invites the other speaker to fix it.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Turn</th>
+<th>Who</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>T-1</strong></td>
+<td>Speaker A</td>
+<td>The <em>trouble source</em>: the turn that is (treated as) problematic</td>
+</tr>
+<tr class="even">
+<td><strong>T0</strong></td>
+<td>Speaker B (≠ A)</td>
+<td>The <em>repair initiation</em>: signals the trouble</td>
+</tr>
+<tr class="odd">
+<td><strong>T+1</strong></td>
+<td>Usually speaker A</td>
+<td>The <em>repair</em>, i.e.&nbsp;the response to T0. It may be missing.</td>
+</tr>
+</tbody>
+</table>
+<p>Everything is recorded on the T0 row: the type of initiation, whether the initiator understood T-1, whether T0 is taken up in T+1, and the type of repair.</p>
+<p><strong>General rules</strong></p>
+<ul>
+<li><strong>Different speakers.</strong> T-1 and T0 must come from different speakers. Same speaker means self-repair, which is not coded.</li>
+<li><strong>Locality.</strong> T-1, T0 and T+1 must immediately succeed each other. If the trouble source is far back, do not code.</li>
+<li><strong>Turns vs.&nbsp;lines.</strong> A <em>turn</em> is all consecutive lines by one speaker, so T-1 is the other speaker’s last turn. It is usually the line just above T0, but can be two lines up when the T0 speaker’s turn is split: CHI: <em>xxx</em> → CAR: <em>oh</em> → <strong>CAR</strong>: <em>what</em> → CHI: <em>blanket</em>.</li>
+<li><strong>What the transcripts leave out.</strong> Lines that only described an action were removed, so a T-1 can be an invisible gesture. Don’t reject a clear initiation only because the line above has the same speaker.</li>
+<li><strong>Form over intention.</strong> Include any turn that takes the form of a repair initiation, even if not caused by a real misunderstanding (baited repairs, play, language-learning scaffolds, checks). Whether the initiator actually understood is recorded separately in <code>understanding</code>.</li>
+<li><strong>Both speakers.</strong> Both children (CHI) and caregivers (CAR) can initiate repair. Code both.</li>
+<li><strong>Overlapping roles.</strong> A line can have two roles, e.g.&nbsp;a T+1 that is itself the T-1 of a new sequence, or a T+1 that responds with a counter-initiation.</li>
+<li><strong>Verbal + non-verbal cues.</strong> If an initiation includes speech plus non-verbal cues, code it in its verbal category. Only code <code>non-verbal</code> when there is no utterance.</li>
+<li><strong><code>xxx</code> = unintelligible speech.</strong> A frequent trouble source, but <code>xxx</code> alone is not a code.</li>
+<li><strong>When in doubt, look at T+1.</strong> How the other speaker responds is the best evidence of what T0 did.</li>
+</ul>
+</section>
+<section id="t0-type-of-initiation-pick-one-then-subtype" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="t0-type-of-initiation-pick-one-then-subtype"><span class="header-section-number">7.2</span> 2. T0: type of initiation (pick one), then subtype</h2>
+<section id="open-initiation" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="open-initiation"><span class="header-section-number">7.2.1</span> 2.1 <code>open initiation</code></h3>
+<p>Signals trouble with T-1 without pointing to a specific part, leaving the whole of T-1 open to repair.</p>
+<ul>
+<li><p><strong>question word</strong>: standalone open question words: <em>what?</em>, <em>huh?</em>, <em>hmm?</em>, <em>what did you say?</em></p>
+<blockquote class="blockquote">
+<p>CHI: <em>I make it go round</em> → <strong>CAR</strong>: <em>huh</em> → CHI: <em>I make it go round</em><br>
+CHI: <em>this</em> → <strong>CAR</strong>: <em>huh</em> → CHI: <em>spoon</em></p>
+</blockquote>
+<p>Exceptions:</p>
+<ol type="1">
+<li><em>Baited repairs</em>: T-1 baits the listener (<em>guess what I found?</em> → <em>what?</em>; <em>look what I got</em> → <em>what?</em>). Here <em>what?</em> asks about a specific unexpressed referent: code <code>restricted request</code>.</li>
+<li><em>Attention calling</em> (not repair): <em>what?</em> in response to a summons (CAR: <em>hey Sam</em> → CHI: <em>what</em> → CAR: <em>look at this puzzle</em>) is <strong>not repair</strong>.</li>
+</ol></li>
+<li><p><strong>non-verbal</strong>: trouble signals with no speech (shoulders up, head forward, eyebrows). Mostly visible on video only.</p></li>
+<li><p><strong>other</strong>: explicit statements of non-understanding (<em>I don’t get it</em>) or non-lexical sounds (<em>uuuh?</em>).</p></li>
+</ul>
+</section>
+<section id="restricted-request" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="restricted-request"><span class="header-section-number">7.2.2</span> 2.2 <code>restricted request</code></h3>
+<p>Requests repair by pointing to a specific part or referent of T-1.</p>
+<ul>
+<li><p><strong>question word</strong>: targeted wh-questions (<em>which?</em>, <em>where?</em>, <em>who?</em>, <em>what’s that?</em>), plus <em>what?</em> in baited contexts.</p>
+<blockquote class="blockquote">
+<p>CHI: <em>xxx dog</em> → <strong>CAR</strong>: <em>what’s that</em><br>
+CAR: <em>look what I got</em> → <strong>CHI</strong>: <em>what</em> → CAR: <em>(shows it)</em></p>
+</blockquote></li>
+<li><p><strong>repetition + question word</strong>: repeats part or all of T-1 and adds a question word to target the troublesome part.</p>
+<blockquote class="blockquote">
+<p>CHI: <em>where’s my cup</em> → <strong>CAR</strong>: <em>your what</em><br>
+CHI: <em>and a xxx</em> → <strong>CAR</strong>: <em>and a what</em> → CHI: <em>xxx</em></p>
+</blockquote></li>
+<li><p><strong>other</strong></p></li>
+</ul>
+</section>
+<section id="restricted-offer" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="restricted-offer"><span class="header-section-number">7.2.3</span> 2.3 <code>restricted offer</code></h3>
+<p>Identifies the trouble and offers a candidate interpretation or reformulation of T-1 for confirmation.</p>
+<ul>
+<li><p><strong>recast</strong>: repeats an erroneous T-1 with changes that mainly fix syntax or morphology.</p>
+<blockquote class="blockquote">
+<p>CHI: <em>she’s at Spain</em> → <strong>CAR</strong>: <em>oh she’s in Spain</em><br>
+CHI: <em>apples too</em> → <strong>CAR</strong>: <em>you want apples too</em> → CHI: <em>yeah</em></p>
+</blockquote></li>
+<li><p><strong>understanding check</strong>: adds new information about T-1 to check its meaning: a concrete referent for <em>that one</em>, verbalising something implied, or frames like <em>did you mean…?</em>, <em>you want me to…?</em></p>
+<blockquote class="blockquote">
+<p>CHI: <em>me tired</em> → <strong>CAR</strong>: <em>you’re tired of the tower game</em> → CHI: <em>no</em><br>
+CAR: <em>which one do you want</em> → CHI: <em>that one</em> → <strong>CAR</strong>: <em>the train</em> → CHI: <em>yeah</em></p>
+</blockquote>
+<p><em>Boundary rule:</em> repetitions with no new elements are <code>repetition</code>, not <code>understanding check</code>, even if they sound questioning.</p></li>
+<li><p><strong>alternative answer</strong>: offers two or more candidates, usually linked by <em>or</em>.</p>
+<blockquote class="blockquote">
+<p>CHI: <em>it’s a hat</em> → <strong>CAR</strong>: <em>a hat, or is it a bowl</em> → CHI: <em>hat</em><br>
+CHI: <em>mhm</em> → <strong>CAR</strong>: <em>yes or no</em> → CHI: <em>yes</em></p>
+</blockquote></li>
+<li><p><strong>other</strong></p></li>
+</ul>
+</section>
+<section id="repetition" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="repetition"><span class="header-section-number">7.2.4</span> 2.4 <code>repetition</code></h3>
+<p>Repeats T-1, in whole or in part, in the form of a repair initiation. Minor deictic shifts (<em>I</em> ↔︎ <em>you</em>) are allowed.</p>
+<ul>
+<li><p><strong>full repetition</strong>: CHI: <em>again</em> → <strong>CAR</strong>: <em>again</em> → CHI: <em>yeah</em></p></li>
+<li><p><strong>partial repetition</strong>: CHI: <em>one two three four</em> → <strong>CAR</strong>: <em>four</em> → CHI: <em>three</em></p></li>
+<li><p><strong>expanded repetition</strong>: repeats all or part of T-1 with minor added words (typically <em>oh</em>).</p>
+<blockquote class="blockquote">
+<p>CHI: <em>the garden</em> → <strong>CAR</strong>: <em>oh in the garden</em><br>
+CHI: <em>you have to clap so I can jump</em> → <strong>CAR</strong>: <em>okay, I have to clap so you can jump</em> → CHI: <em>yeah</em></p>
+</blockquote>
+<p><em>Boundary rule:</em> if only one or two words are repeated and many more are added, code <code>restricted offer</code> (understanding check).</p></li>
+<li><p><strong>other</strong></p></li>
+</ul>
+<p><strong>Exclusion rules for repetitions (do not code as repair):</strong></p>
+<ol type="1">
+<li>Repetitions with flat or falling intonation, when marked. (These transcripts have no intonation marks, so this rule cannot be applied from the text.)</li>
+<li>Repetitions that include closing or acceptance words: <em>okay</em>, <em>right</em>, <em>alright</em>.</li>
+<li>Repetitions where the speaker immediately continues with something unrelated to T-1, without leaving space for a reply.</li>
+</ol>
+<p><strong>Exclusions can be overridden</strong> when the repetition has questioning intonation (when marked) or the other speaker treats it as an initiation in T+1, e.g.&nbsp;by confirming it. The <em>okay, I have to clap…</em> → <em>yeah</em> example above is coded.</p>
+</section>
+<section id="other-write-what-it-is" class="level3" data-number="7.2.5">
+<h3 data-number="7.2.5" class="anchored" data-anchor-id="other-write-what-it-is"><span class="header-section-number">7.2.5</span> 2.5 <code>other</code> (write what it is)</h3>
+<ul>
+<li><p><strong>correction</strong>: explicit corrections (<em>no, it’s not X, it’s Y</em>), phonetic, morphosyntactic, lexical or pragmatic.</p>
+<blockquote class="blockquote">
+<p>CHI: <em>cat</em> → <strong>CAR</strong>: <em>that’s a fox, sweetie</em> → CHI: <em>cat</em><br>
+CHI: <em>bananas</em> → <strong>CAR</strong>: <em>that’s not a banana</em></p>
+</blockquote></li>
+<li><p><strong>other</strong>: any other format, e.g.&nbsp;re-asking an earlier question after an unsatisfactory answer: CAR: <em>how many</em> → CHI: <em>ten</em> → <strong>CAR</strong>: <em>how many</em>. The trouble source is still T-1 (the answer).</p></li>
+</ul>
+</section>
+</section>
+<section id="t0-does-the-initiator-understand-t-1-yes-no-unclear" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="t0-does-the-initiator-understand-t-1-yes-no-unclear"><span class="header-section-number">7.3</span> 3. T0: does the initiator understand T-1? (<code>yes</code> / <code>no</code> / <code>unclear</code>)</h2>
+<p>Core question: <strong>did the T0 speaker hear the words said in T-1?</strong> Be conservative: <code>unclear</code> whenever evidence is absent or conflicting. It is the most common answer; a transcript rarely gives enough evidence for a confident <code>yes</code> or <code>no</code>.</p>
+<ul>
+<li><strong><code>yes</code></strong>: recasts, corrections and alternative answers suggest T-1 was understood; full repetitions suggest it was heard. Context: <em>oh</em> before a repetition, the T0 speaker going straight on, surprise, play-acting, laughing.</li>
+<li><strong><code>no</code></strong>: open initiations often go with <code>no</code>; a partial repetition can signal that part of T-1 was not heard, but needs other evidence (an <code>xxx</code> in T-1, T+1 supplying the missing part). Context: the talk cannot move on until the repair happens.</li>
+<li><strong><code>unclear</code></strong>: conflicting or no clear evidence.</li>
+</ul>
+</section>
+<section id="t1-is-t0-taken-up-yes-no-unclear" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="t1-is-t0-taken-up-yes-no-unclear"><span class="header-section-number">7.4</span> 4. T+1: is T0 taken up? (<code>yes</code> / <code>no</code> / <code>unclear</code>)</h2>
+<ul>
+<li><strong><code>yes</code></strong>: the other speaker answers T0 with one of the repair types in §5. A counter-initiation counts only if it addresses T0.</li>
+<li><strong><code>no</code></strong>: no reply (the T0 speaker keeps talking: CHI: <em>where’s my cup</em> → CAR: <em>your what</em> → CAR: <em>okay let’s tidy up</em>), an unrelated reply (CHI: <em>do it again</em> → CAR: <em>what</em> → CHI: <em>look</em>), or a bare counter-initiation.</li>
+<li><strong><code>unclear</code></strong>: ambiguous.</li>
+</ul>
+<p><strong>Which line is T+1:</strong> the line immediately after T0. If that line is by the T0 speaker, uptake is <code>no</code> and repair type <code>none</code>, even if the other speaker answers a line later: CHI: <em>boat</em> → <strong>CAR</strong>: <em>boat</em> → CAR: <em>it floats</em> (uptake <code>no</code>).</p>
+</section>
+<section id="t1-type-of-repair-only-if-uptake-yes-otherwise-none" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="t1-type-of-repair-only-if-uptake-yes-otherwise-none"><span class="header-section-number">7.5</span> 5. T+1: type of repair (only if uptake = <code>yes</code>; otherwise <code>none</code>)</h2>
+<ul>
+<li><strong><code>acknowledgement</code></strong>: accepts or rejects the candidate in T0 (<em>yes</em>, <em>yeah</em>, <em>mhm</em>, <em>no</em>, a nod, or repeating T0 to confirm).</li>
+<li><strong><code>repetition of T-1</code></strong>: <strong>full</strong> (CHI: <em>I make it go round</em> → CAR: <em>huh</em> → CHI: <em>I make it go round</em>) or <strong>partial</strong> (CHI: <em>can you take off his hat</em> → CAR: <em>what</em> → CHI: <em>his hat</em>). A repetition may add only a response word or frame (<em>yeah</em>, <em>I said</em>).</li>
+<li><strong><code>modification</code></strong>: changes T-1:
+<ul>
+<li><strong>substitution</strong>: replaces a word (CAR: <em>put it on the shelf</em> → CHI: <em>on the what</em> → CAR: <em>on the cupboard</em>)</li>
+<li><strong>elaboration</strong>: adds information such as a reason (CHI: <em>I go xxx outside</em> → CAR: <em>you’re going outside</em> → CHI: <em>yeah, ’cause I want the ball</em>)</li>
+<li><strong>specification</strong>: more specific, concrete information (CHI: <em>can you open this</em> → CAR: <em>open what</em> → CHI: <em>this box</em>)</li>
+<li><strong>rephrasing</strong>: same content in different words (CAR: <em>can you flip it over</em> → CHI: <em>over?</em> → CAR: <em>turn it upside down</em>)</li>
+<li><strong>removal</strong>: drops part of T-1</li>
+</ul></li>
+<li><strong><code>other</code></strong>: any other strategy, e.g.&nbsp;pointing, nodding, showing an object. After a baited <em>look what…</em>, the adult often shows the object (invisible here) instead of naming it: that is <code>other</code> too.</li>
+</ul>
+</section>
+<section id="not-other-initiated-repair-do-not-code" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="not-other-initiated-repair-do-not-code"><span class="header-section-number">7.6</span> 6. Not other-initiated repair (do not code)</h2>
+<ul>
+<li><strong>Self-repair</strong> inside one speaker’s turn: <em>I want the- the blue one</em>.</li>
+<li><strong>Responses to summons</strong>: <em>hey Sam</em> → <em>what?</em> → <em>look at this puzzle</em>.</li>
+<li><strong>Excluded repetitions</strong> (§2.4), unless questioning or treated as an initiation in T+1.</li>
+<li><strong>New topic-advancing questions</strong>: <em>and then what happened?</em></li>
+<li><strong>Ordinary answers and continuers</strong> (<em>yeah</em>, <em>mhm</em>) that don’t target trouble in T-1.</li>
+<li><strong>The repair itself</strong> (T+1), unless it also initiates repair.</li>
+</ul>
+</section>
+<section id="output-format-for-the-llm" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="output-format-for-the-llm"><span class="header-section-number">7.7</span> 7. Output format for the LLM</h2>
+<p><strong>Classification:</strong> in a code block, one line per item, in the order given, five tab-separated columns starting with the item id; labels spelled exactly as in this codebook.</p>
+<pre><code>item_id init_type   understanding   uptake  repair_type
+item-01 repetition  unclear yes acknowledgement
+item-02 not repair</code></pre>
+<p><code>init_type</code> ∈ {open initiation, restricted request, restricted offer, repetition, other, not repair} · <code>understanding</code>, <code>uptake</code> ∈ {yes, no, unclear} · <code>repair_type</code> ∈ {repetition of T-1, modification, acknowledgement, other, none}</p>
+<p><strong>Detection:</strong> one line per initiation found: <code>excerpt_id</code>, <code>line</code>, <code>init_type</code>, and one sentence of evidence quoting what T0 does to T-1 and how T+1 responds.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/fusaroli\.github\.io\/llm-repair-hackathon\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./06-LLMInTheLoop.html" class="pagination-link" aria-label="Designing the LLM in the loop">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Designing the LLM in the loop</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./08-PromptLadder.html" class="pagination-link" aria-label="The prompt ladder">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The prompt ladder</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Text CC BY 4.0. No transcripts or annotations from the corpus are published here: all dialogue examples are invented.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
