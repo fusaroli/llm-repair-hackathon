@@ -1,0 +1,659 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Qualitative coding schemes meet language models",
+    "section": "",
+    "text": "LLMs as cognitive friction\nFor people annotating corpora, say identifying conversational repairs, LLMs might seem a gift from the heavens. No more sweating forever on closely reading transcript after transcript, defining coding schemes and in the best possible world training student assistants, checking and rechecking their annotations, and adjusting their training. We could just prompt the LLM with a description of the phenomenon to code and set it loose. The LLM doesn’t tire, is fast, and can annotate one transcript after the other till it’s done. In other words, LLMs could reduce the cognitive friction of reading the transcript and thinking through what a repair is and is not, and the challenges that every new transcript offers to our constructs and annotation practices.\nSince I am the person I am, I wanted to coordinate a workshop to do exactly the opposite. Poring over transcripts can be tedious, and yet the resistances of the data teach us much. Could we add an LLM-in-the-loop to actually add friction, in strategic ways, to improve the way we think about repairs and our understanding of the data? What happens to our understanding of a construct, and of how we measure it, when an LLM enters the coding process? An LLM that applies a codebook literally is a good sparring partner. Where it disagrees with the codebook, the expert annotators or ourselves, something implicit comes to light: an unwritten rule, a gap in the scheme, a case the text cannot decide. Scaling up is a side question that comes last: once we know how the model works and where it is blind, its errors could be actually built into the measurement model of our estimands, instead of just calculating an intercoder reliability index and leaving it at that.\nHere you get my notes on the process, what I learned and the materials to organize something similar.",
+    "crumbs": [
+      "LLMs as cognitive friction"
+    ]
+  },
+  {
+    "objectID": "index.html#how-the-notes-are-organised",
+    "href": "index.html#how-the-notes-are-organised",
+    "title": "Qualitative coding schemes meet language models",
+    "section": "How the notes are organised",
+    "text": "How the notes are organised\nPart I — The course. The case, the approach, the course map, and the two days module by module (Chapter 1).\nPart II — What we learned. Five insights, one chapter each:\n\nannotations and their constructs are fuzzy (Chapter 2);\nexperts, coding schemes, naive annotators and LLMs know different things (Chapter 3);\ntesting the LLM and testing our understanding of the construct is one job, all the way to the estimand (Chapter 4);\nimproving the LLM and improving our understanding go together (Chapter 5);\nan LLM in the loop needs design, not a κ threshold (Chapter 6).\n\nPart III — Running it yourself. The codebook, the prompt ladder, the readings, and what you need and what we would change to run it again (Chapters 7–10).\nThe slides of both days are here as a PDF, including the three guest talks by Jessica Clarke Rasmussen (coding schemes), Kasper Fyhn (traditional NLP) and Yngwie Asbjørn Nielsen (prompting LLMs). This is a public version: the participant list and the slides built on real transcript examples are left out, and the dialogue examples in the talks are replaced with invented ones. The same goes for these notes: no transcripts, items or expert annotations from the corpus, every dialogue example invented, all results aggregates.",
+    "crumbs": [
+      "LLMs as cognitive friction"
+    ]
+  },
+  {
+    "objectID": "index.html#about-these-notes",
+    "href": "index.html#about-these-notes",
+    "title": "Qualitative coding schemes meet language models",
+    "section": "About these notes",
+    "text": "About these notes\nThese notes collect the materials and insights from a two-day PhD hackathon at Aarhus University (18 and 25 November 2026). Seventeen participants (PhD students and researchers from linguistics, sociology, anthropology, cognitive science and NLP, plus three BSc students as observers) used large language models to annotate conversational repair in the conversations of autistic and non-autistic children with their caregivers.",
+    "crumbs": [
+      "LLMs as cognitive friction"
+    ]
+  },
+  {
+    "objectID": "01-TheCourse.html",
+    "href": "01-TheCourse.html",
+    "title": "1  How the course worked",
+    "section": "",
+    "text": "1.1 Why repair\nConversational repair is how we signal potential misunderstandings: huh?, you want the what?, the red one? It happens about once every 1.4 minutes in adult conversation (Dingemanse et al., 2015). In an ongoing project we got interested in how children learn how to respond to repair from caregivers and how to produce repairs themselves, and realized that repair might assume quite distinctive functions in these interactions.\nBut for now what matters is that we have a conceptually interesting construct (repair) and a corpus in which to identify it: autistic and non-autistic children aged 2–5 playing with a caregiver, up to six visits each, 383 sessions in all (Fusaroli et al., 2019). This gives us both data and a substantive question to keep in mind throughout the exercise (annotations are not done in the void!): do autistic and non-autistic children, and their caregivers, differ in how often and how they initiate repair?\nRepair is a good test case for LLM annotation because it has a clear definition and fuzzy edges (Chapter 2). That is exactly where friction can do some work.",
+    "crumbs": [
+      "Part I — The course",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>How the course worked</span>"
+    ]
+  },
+  {
+    "objectID": "01-TheCourse.html#three-critical-stances",
+    "href": "01-TheCourse.html#three-critical-stances",
+    "title": "1  How the course worked",
+    "section": "1.2 Three critical stances",
+    "text": "1.2 Three critical stances\nI made sure that at every step we’d keep three critical attitudes.\nCritical of the LLMs. Annotation becomes cheap, but is the model measuring our construct? We evaluated its labels against expert annotations, sorted its errors by cause, and checked whether they changed the scientific conclusion.\nCritical of the scheme. Where the model, the codebook and the experts disagreed, was the scheme blind to something, or had the coding practice drifted away from it?\nCritical of ourselves. How do we stay in charge of every decision? The LLM was there as a sparring partner whose disagreements make implicit decisions explicit, not as an oracle. The main product was meant to be a better codebook, not a better prompt.",
+    "crumbs": [
+      "Part I — The course",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>How the course worked</span>"
+    ]
+  },
+  {
+    "objectID": "01-TheCourse.html#the-course-map",
+    "href": "01-TheCourse.html#the-course-map",
+    "title": "1  How the course worked",
+    "section": "1.3 The course map",
+    "text": "1.3 The course map\nNine steps over two days. Day 1 was about formalising the construct: coding by hand, then climbing a ladder of prompts. Day 2 was about testing what we had built and designing where, if anywhere, LLMs could productively fit in scientific workflows for specific annotation problems.\n\nDay 1 · Formalise the construct\n\n\n\n\n1 · The construct\n\n\nA talk on the coding scheme; codebook v0\n\n\nA shared definition of repair\n\n\n\n\n2 · Code by hand (M1)\n\n\nCalibration excerpts, blind\n\n\nYour agreement with the experts: the human ceiling\n\n\n\n\n3 · The prompt ladder (M2)\n\n\nP1 to P4 on 40 dev items, 3 runs each\n\n\nκ per prompt, and the disagreements\n\n\n\n\n4 · Detection (M2)\n\n\nFind every initiation in 80-line excerpts\n\n\nHow many repairs the model misses\n\n\n\n\nDay 2 · Test it, then decide where the LLM belongs\n\n\n\n\n5 · Error audit\n\n\nWhy did each disagreement happen?\n\n\nCauses: text, rules, model, practice\n\n\n\n\n6 · Revise & freeze\n\n\nCodebook v1 and one prompt\n\n\nOne frozen pipeline per team\n\n\n\n\n7 · Held-out test\n\n\n40 unseen items, 3 runs\n\n\nDoes it generalise?\n\n\n\n\n8 · Group bias\n\n\nAutistic vs. non-autistic on the same items\n\n\nDoes the conclusion change?\n\n\n\n\n9 · LLM in the loop\n\n\nDesign where the LLM enters the coding process\n\n\nWhere the friction goes, and what stays independent",
+    "crumbs": [
+      "Part I — The course",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>How the course worked</span>"
+    ]
+  },
+  {
+    "objectID": "01-TheCourse.html#teams-data-and-tools",
+    "href": "01-TheCourse.html#teams-data-and-tools",
+    "title": "1  How the course worked",
+    "section": "1.4 Teams, data and tools",
+    "text": "1.4 Teams, data and tools\nThere were five teams: four of PhD students and researchers (A to D), and team E, three BSc students who joined as observers and did a lighter version of the exercises. Each team had its own dev set: 40 classification items (an eight-line window in which you decide about the marked line) and five detection excerpts (80 lines with nothing marked, in which you find every initiation). A common held-out set of 40 items stayed locked away until Day 2.\nWhat LLM to use was a big question. Had I had more time, I would have used a completely open LLM (say OLMo). Instead we used AU Copilot, the university’s enterprise version, with all the data security options on and memory off, and every prompt ran three times in fresh chats. Every prompt, run and codebook decision went into a team logbook, which turned out to be the thing that made the pipeline glitches visible (Chapter 5).",
+    "crumbs": [
+      "Part I — The course",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>How the course worked</span>"
+    ]
+  },
+  {
+    "objectID": "01-TheCourse.html#day-1-wednesday-18-november-formalise-the-construct",
+    "href": "01-TheCourse.html#day-1-wednesday-18-november-formalise-the-construct",
+    "title": "1  How the course worked",
+    "section": "1.5 Day 1 · Wednesday 18 November · Formalise the construct",
+    "text": "1.5 Day 1 · Wednesday 18 November · Formalise the construct\nMorning. Welcome, the three stances and the data rules. Then the construct: why repair, a talk on the coding scheme by one of its authors, and the corpus. Then M1, code by hand: blind calibration, in silence, on two excerpts of about 60 lines each; comparison within the team; and only then the reveal of the expert annotations. The debrief was about how far apart we all were: the human ceiling, and why it is really a caregiver ceiling.\nAfternoon. Two short talks, on traditional NLP for annotation and on prompting LLMs. Then M2, the prompt ladder: P1 no codebook → P2 codebook → P3 + examples → P4 reason first, on the dev items, three runs each. Then detection: the same codebook on raw excerpts, where nothing is marked. The teams finished their runs as homework between the two days.",
+    "crumbs": [
+      "Part I — The course",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>How the course worked</span>"
+    ]
+  },
+  {
+    "objectID": "01-TheCourse.html#day-2-wednesday-25-november-test-it-then-decide-where-the-llm-belongs",
+    "href": "01-TheCourse.html#day-2-wednesday-25-november-test-it-then-decide-where-the-llm-belongs",
+    "title": "1  How the course worked",
+    "section": "1.6 Day 2 · Wednesday 25 November · Test it, then decide where the LLM belongs",
+    "text": "1.6 Day 2 · Wednesday 25 November · Test it, then decide where the LLM belongs\nMorning. The pooled results of the Day 1 ladder, and what broke the pipelines. Then the error audit: each team went through its disagreements (between runs, between the LLM and the experts, between the experts and the codebook) and sorted them by cause, while two members had an LLM audit the expert annotations against the codebook. A plenary on what the audits found. Then revise and freeze: change the codebook, the prompt or the examples, check on dev, keep or drop, and freeze one pipeline before lunch.\nAfternoon. The held-out test: the frozen pipelines, unchanged, on 40 unseen items, three runs. The comparison: dev vs. held-out, reproducibility across teams, and group bias, i.e. whether the pipelines reach the same conclusion about autistic and non-autistic children. Then LLM in the loop: each team designed a workflow, for this project or for their own research (Chapter 6), and we ended with a discussion of when to use an LLM at all, and what to report.\nI had also planned three things that we dropped for lack of time: a blind human baseline (Round 0) on the held-out items, held-out detection, and a test of whether the codebook travels to two other corpora (children aged 8–16 talking with an adult, and teenagers talking with each other). They are back in the longer version (Chapter 10).",
+    "crumbs": [
+      "Part I — The course",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>How the course worked</span>"
+    ]
+  },
+  {
+    "objectID": "01-TheCourse.html#the-exercises-in-brief",
+    "href": "01-TheCourse.html#the-exercises-in-brief",
+    "title": "1  How the course worked",
+    "section": "1.7 The exercises in brief",
+    "text": "1.7 The exercises in brief\nM1 · Calibration. Code two excerpts line by line, alone, with the transcript only: no video, no intonation. Then compare within your team, and only then with the expert annotations. Record every disagreement and decide what the codebook should say about it.\nM2 · The ladder. Run four prompts of increasing structure (Chapter 8), three times each, paste the outputs into the team’s scoring sheet, and look at κ, sensitivity, specificity and how stable the runs are. Then try detection on raw excerpts, where the model has to find the repairs, not just classify them.\nDay 2 · Audit, freeze, test. Classify the errors by cause, change one thing at a time, freeze, and run the frozen pipeline on the held-out set without touching it. Then compare across teams and across groups of children.\nDay 2 · LLM in the loop. Design a workflow for a real question, starting from three questions (Chapter 6).\nThe transcripts are pseudonymised research data and are not public. Participants worked only through AU Copilot and deleted the data after the course.",
+    "crumbs": [
+      "Part I — The course",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>How the course worked</span>"
+    ]
+  },
+  {
+    "objectID": "02-FuzzyConstructs.html",
+    "href": "02-FuzzyConstructs.html",
+    "title": "2  Fuzzy annotations, fuzzy constructs",
+    "section": "",
+    "text": "2.1 The human ceiling is a caregiver ceiling\nBefore asking how well an LLM codes repair, I wanted us to ask how well people do. Human annotations might be called the “gold standard”, but they are inherently noisy and biased, and understanding that is a crucial step before asking a computer program to replicate their patterns.\nThe notion of “conversational repair” is interesting. Repair happens when the recipient of a message signals a problem hearing or understanding what was said, and the speaker then ‘fixes’ it. Traditionally, it is identified as “anything that the interlocutor treats as a repair”.\nHowever, this definition is problematic for our corpus:\nThe original corpus was coded by trained annotators who had the video. On 39 double-coded sessions (about 24,600 lines), they agreed on which lines are repair initiations at κ = 0.42. Once both had found the same initiation, they agreed on its type at κ = 0.73 (158 sequences). On the calibration excerpts we used on Day 1, one coder marked 15 initiations and the other 7, and they shared 6. Two trained people, the same transcript, the same scheme, and less than half overlap.\nAlmost all of that agreement is about caregivers’ initiations. On children’s initiations the two coders barely overlapped. This matters for the research question: children’s initiations are a smaller share of all initiations in autistic sessions (7%) than in non-autistic ones (13%). A comparison centred on the children therefore rests on exactly the labels we can trust least.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Fuzzy annotations, fuzzy constructs</span>"
+    ]
+  },
+  {
+    "objectID": "02-FuzzyConstructs.html#some-items-have-no-right-answer",
+    "href": "02-FuzzyConstructs.html#some-items-have-no-right-answer",
+    "title": "2  Fuzzy annotations, fuzzy constructs",
+    "section": "2.2 Some items have no right answer",
+    "text": "2.2 Some items have no right answer\nWhen we went through the model’s errors (Chapter 3), about one in eight fell on items where both readings are defensible, and where the experts themselves had coded the same structure both ways. A quarter more were run-to-run noise, mostly on one boundary: is an echo a repetition, or not a repair at all? These are not failures of the model. They are the edges of the construct showing through.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Fuzzy annotations, fuzzy constructs</span>"
+    ]
+  },
+  {
+    "objectID": "02-FuzzyConstructs.html#the-reference-is-itself-a-measurement",
+    "href": "02-FuzzyConstructs.html#the-reference-is-itself-a-measurement",
+    "title": "2  Fuzzy annotations, fuzzy constructs",
+    "section": "2.3 The reference is itself a measurement",
+    "text": "2.3 The reference is itself a measurement\nSo “agreement with the expert annotations” means agreement with one reading of the construct, made with the video, by people whose practice had evolved over years of coding. It is not ground truth. If an LLM finds child repairs the coders didn’t, is that a false alarm or a missed repair? κ cannot tell you; only going back to the construct can (Plank, 2022).\nThis is the first place where the LLM earns its keep as friction: its disagreements keep sending you back to the question of what repair is.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Fuzzy annotations, fuzzy constructs</span>"
+    ]
+  },
+  {
+    "objectID": "03-ImplicitKnowledge.html",
+    "href": "03-ImplicitKnowledge.html",
+    "title": "3  Who knows what about repair",
+    "section": "",
+    "text": "3.1 Without a codebook, the LLM has its own idea of repair\nFour kinds of annotator met in the course: the expert coders of the original corpus, the coding scheme itself, the participants as naive annotators, and the LLMs. Each knew something the others didn’t, and the interesting moments were the disagreements, because that is where implicit knowledge comes to the surface.\nThe first rung of the prompt ladder (P1) gave the model no codebook at all, just the question. It found fewer of the expert repairs than the codebook prompts did, and left more of the look-alikes alone (Chapter 4 has the numbers): a narrower, more everyday notion of repair than the expert annotators’. Our codebook counts anything with the form of a repair initiation, whether or not anyone was actually confused (“form over intention”). Once the model had it, it found more repairs, and it also started calling echoes repairs. The codebook widened the construct, and that had a cost.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Who knows what about repair</span>"
+    ]
+  },
+  {
+    "objectID": "03-ImplicitKnowledge.html#the-participants-coded-like-the-model",
+    "href": "03-ImplicitKnowledge.html#the-participants-coded-like-the-model",
+    "title": "3  Who knows what about repair",
+    "section": "3.2 The participants coded like the model",
+    "text": "3.2 The participants coded like the model\nIn the blind calibration on Day 1 the participants marked about 15 initiations each (7 to 21), like the more inclusive of the two original coders (15), not the stricter one (7). Nine of the 16 of us who coded marked an echo followed by a continuation that neither coder had marked, which is exactly the pattern the model enacts. Across the board, the models agreed with the participants more than with the experts. Part of that is the video, which the experts had and nobody else did. But a large part is that the written codebook and the experts’ practice had drifted apart, and only people who had coded for years knew where.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Who knows what about repair</span>"
+    ]
+  },
+  {
+    "objectID": "03-ImplicitKnowledge.html#where-the-errors-come-from",
+    "href": "03-ImplicitKnowledge.html#where-the-errors-come-from",
+    "title": "3  Who knows what about repair",
+    "section": "3.3 Where the errors come from",
+    "text": "3.3 Where the errors come from\nThe codebook prompts (P2–P4) produced 465 wrong labels, counting each run separately, 348 of them on 49 items that most runs got wrong. I classified those items one by one (my reading, open to argument), and each cause points to someone’s missing knowledge:\n\n\n\n\n\n\n\n\nCause\nShare\nNotes\n\n\n\n\nPractice vs. codebook\n27%\nThe experts code against a written rule, consistently; the model follows the rule\n\n\nNot in the text\n20%\nThe experts are using intonation, pointing, or what was heard behind xxx\n\n\nGenuinely ambiguous\n13%\nBoth readings are defensible\n\n\nCodebook gap\n12%\nThe codebook has no rule or underspecified rules\n\n\nModel error\n2%\nThe model misreads a line or ignores a clear rule\n\n\nCoding slip\n–\nAn expert misapplied a clear rule once. One of the 49 items, counted under practice vs. codebook, once the scheme’s author told us it was a slip\n\n\nScattered run-to-run noise\n25%\nErrors outside the 49 hard items, mostly on the repetition vs. not-repair boundary",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Who knows what about repair</span>"
+    ]
+  },
+  {
+    "objectID": "03-ImplicitKnowledge.html#the-llm-can-audit-the-experts",
+    "href": "03-ImplicitKnowledge.html#the-llm-can-audit-the-experts",
+    "title": "3  Who knows what about repair",
+    "section": "3.4 The LLM can audit the experts",
+    "text": "3.4 The LLM can audit the experts\nThe model can also be turned around. On Day 2, given the codebook and a set of expert-annotated lines, it flagged annotations that seemed inconsistent with the written rules, and named the rule. This surfaced places where the practice had drifted from the codebook. Humans need to decide whether the practice or the codebook should change, with an impact on the construct.\nSo almost none of the errors was a simple model error. Most were decisions someone had to make: change the rule or defend it, send the item to someone with the recording, or report it as ambiguous. That is the friction I was after.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Who knows what about repair</span>"
+    ]
+  },
+  {
+    "objectID": "04-TestingTogether.html",
+    "href": "04-TestingTogether.html",
+    "title": "4  Testing the LLM, testing our understanding",
+    "section": "",
+    "text": "4.1 The task\nWith more time I would have tested how the LLMs actually use the codebook and the prompt, as Halterman and Keith (2025) do with behavioural tests of codebook compliance (one of the course readings, Chapter 9). Here I did something simpler: a ladder of prompts, each adding one component.\nThis lets us ask three questions. What does each part of a prompt do to the model’s idea of repair? Can we trust the reasons the model gives for its labels? And when a pipeline agrees well with the experts, does it still give the right answer to the research question?\nEverything in this chapter is classification: the model gets an eight-line stretch of transcript with one line marked &gt;&gt;, and decides whether that line is a repair initiation and, if so, which type (open initiation, restricted request, restricted offer, repetition, other). Otherwise: not repair. That’s easier than detection, finding every initiation in 80 unmarked lines. We tried detection on Day 1, but too few runs came back to say anything, and we dropped it on Day 2. Something for next time.\nA few things to keep in mind when reading the numbers:",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing the LLM, testing our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "04-TestingTogether.html#the-task",
+    "href": "04-TestingTogether.html#the-task",
+    "title": "4  Testing the LLM, testing our understanding",
+    "section": "",
+    "text": "The items are not a sample of conversation. About three quarters are lines the experts coded as repair initiations. The rest are hard negatives: look-alikes, such as an echo or a what?, that the experts did not code as repair. In the corpus only about 2% of lines are initiations, so these numbers describe the hard cases, not everyday talk.\nThe reference is the expert annotation of each item: one trained coder, who had the video.\nThree runs, each in a fresh chat. The label is the majority of the three; when all three differ (at most 5 of 155 items per prompt), the item counts as not repair.\n\n\n\n\n\n\n\n\nMeasure\nWhat it counts\n\n\n\n\nκ\nAgreement with the experts over all six labels (five types plus not repair), corrected for chance\n\n\nSensitivity\nOf the expert repairs, the share the model called a repair of any type\n\n\nSpecificity\nOf the hard negatives, the share the model called not repair\n\n\nSame type\nOf the items both called a repair, the share where the type matched\n\n\nStability\nThe share of items where all three runs gave the same label",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing the LLM, testing our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "04-TestingTogether.html#the-ladder-the-codebook-buys-sensitivity-and-costs-specificity",
+    "href": "04-TestingTogether.html#the-ladder-the-codebook-buys-sensitivity-and-costs-specificity",
+    "title": "4  Testing the LLM, testing our understanding",
+    "section": "4.2 The ladder: the codebook buys sensitivity and costs specificity",
+    "text": "4.2 The ladder: the codebook buys sensitivity and costs specificity\nThe four prompts are in Chapter 8: P1 gives no codebook, P2 adds it, P3 adds worked examples, P4 asks for one sentence of evidence before each label. The numbers pool teams A to D, the four teams that ran every prompt three times: 155 dev items, 116 expert repairs and 39 hard negatives.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrompt\nκ\nSensitivity\nSpecificity\nSame type\nStability\n\n\n\n\nP1 · no codebook\n0.60\n0.72 (84/116)\n0.90 (35/39)\n83%\n59%\n\n\nP2 · codebook\n0.64\n0.78 (91/116)\n0.79 (31/39)\n87%\n58%\n\n\nP3 · + examples\n0.70\n0.86 (100/116)\n0.85 (33/39)\n84%\n66%\n\n\nP4 · + evidence first\n0.65\n0.89 (103/116)\n0.67 (26/39)\n82%\n74%\n\n\n\n(Team D ran P2 in the wrong chat mode, which pulls P2 down a little.)\nThree things stand out.\n\nThe codebook widened what the model calls repair. Every codebook prompt found more expert repairs than P1, and P2 and P4 also called more hard negatives repairs, mostly echoes. The codebook counts anything with the form of a repair initiation, a broader construct than the model’s default (Chapter 3).\nThe type is the easy part. When the model and the experts both said “repair”, they agreed on the type 82–87% of the time, codebook or not. Nearly all the disagreement is about whether a line is a repair, which is also where the human coders disagreed most (Chapter 2).\nThe gains are small next to the differences between item sets. With P1, κ ranged from 0.47 to 0.79 across the four teams, because their items differed in difficulty. The best codebook prompt added between 0.04 and 0.16 to a team’s P1 κ.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing the LLM, testing our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "04-TestingTogether.html#one-run-is-not-a-measurement",
+    "href": "04-TestingTogether.html#one-run-is-not-a-measurement",
+    "title": "4  Testing the LLM, testing our understanding",
+    "section": "4.3 One run is not a measurement",
+    "text": "4.3 One run is not a measurement\nThe same prompt on the same 40 items, in three fresh chats, gives three different scores. Across the 16 team × prompt cells, the gap between the best and the worst run had a median of 0.14 in κ. It reached 0.36 for one team’s P2 (0.40, 0.73, 0.76) and 0.43 for another team’s P1 (0.43 to 0.86). That’s larger than any difference between prompts in the table: a team comparing prompts on single runs would have been tuning on noise.\nThe majority of three steadies the label, but the runs still agreed on only 58–74% of items. Asking for evidence first (P4) made them agree more often, without making them more accurate.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing the LLM, testing our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "04-TestingTogether.html#can-we-trust-the-reasons",
+    "href": "04-TestingTogether.html#can-we-trust-the-reasons",
+    "title": "4  Testing the LLM, testing our understanding",
+    "section": "4.4 Can we trust the reasons?",
+    "text": "4.4 Can we trust the reasons?\nP4 asked the model to write one sentence before each label: what the target line does to the line before, and how the next line responds. Teams A to D produced 465 of them (three runs × 155 items), and I went through them.\nThe quotes are real. All 791 fragments in quotation marks occur in the item. The model never invented a quote.\nThe descriptions are right, even when the label is wrong. I read the 132 sentences that came with a wrong label and asked whether a coder would accept what they say about the target line and the next one. In 129 cases, yes (my reading, one person’s). The three slips: one describes the next line instead of the target, one applies an exclusion to the wrong speaker, and one says an exclusion applies and then labels the line a repair anyway. So the model mostly saw the deciding cue, and then applied a rule differently from the experts. A reason that sounds right doesn’t tell you the label is right.\nThe verb narrows the label, but rarely fixes it. I sorted the sentences by the verb they use for the target line and looked at which labels each verb went with:\n\n\n\n\n\n\n\n\n\nVerb for the target line\nSentences\nLabels given\nAccuracy\n\n\n\n\nresponds to an attention call\n21\nnot repair 21\n0.19\n\n\ncorrects\n31\nother 29, repetition 2\n0.90\n\n\nrecasts, reformulates, expands\n56\nrestricted offer 51, other 5\n0.64\n\n\nre-asks\n8\nother 7, not repair 1\n0.12\n\n\noffers, supplies, checks\n33\nrestricted offer 28, other 5\n0.76\n\n\nanswers, responds\n25\nnot repair 19, other 6\n0.52\n\n\nrepeats, echoes\n150\nrepetition 103, not repair 39, other labels 8\n0.64\n\n\nasks, what, huh\n133\nopen initiation 48, restricted request 46, not repair 39\n0.92\n\n\n\nThe rows go from the verbs that come closest to fixing the label to those that leave it most open. Attention call, corrects, recasts and re-asks nearly fix it. Two of them, attention call and re-asks, are the least accurate rows in the table, and both are the codebook’s own rules applied word for word: a what? after an attention-getter such as look is not a repair, and re-asking one’s own question is other. The experts coded those lines differently: the clearest cases of practice and codebook coming apart (Chapter 3). The two most frequent verbs leave a real choice: after repeats, repetition or not repair (right 64% of the time); after asks, a type or not repair (right 92%). That remaining choice is where the codebook’s boundary rules, such as the exclusions for repetitions, do the deciding.\nThe same description doesn’t always give the same label. Within a team, the three runs on an item disagreed in 80 pairs of runs, on 40 items. In 49 of those pairs both sentences used the same verb, and once the very same sentence came with two different labels. Half of the disagreements (40 of 80) were between repetition and not repair, as in “CAR repeats CHI’s ‘ducks’ but immediately continues” (an invented example of the pattern): two rules of the codebook both fit that sentence. Hedges (but, although, appears, unclear) carry a little information: sentences with one came with a correct label 64% of the time, those without 75%.\nSo does the sentence ground the label, with the codebook’s rules settling what the verb leaves open? Or is it produced alongside the decision, a parallel account that usually agrees with the label without causing it? Our data can’t tell these apart, so I’d stay skeptical. Either way, the sentence is a useful hypothesis for an error audit, because it gives the model’s reading of the line and points to the rule that would turn that reading into the label. For each disagreement with the experts:\n\nCheck the reading against the transcript. If it is wrong, the error is the model’s.\nIf it is right, find the rule that turns that reading into that label. If it’s the codebook’s, the disagreement is between the codebook and the experts’ practice.\nIf no rule does it, or the same reading gets other labels in other runs, the sentence explains nothing for that item: treat it as a boundary case.\n\nWhether the sentence grounds the label can also be tested: give the model a fixed description and see whether the label follows, or change one word (repeats to recasts) and see whether the label moves. We didn’t get to run these tests.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing the LLM, testing our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "04-TestingTogether.html#sec-estimand",
+    "href": "04-TestingTogether.html#sec-estimand",
+    "title": "4  Testing the LLM, testing our understanding",
+    "section": "4.5 Accurate pipelines, biased estimand",
+    "text": "4.5 Accurate pipelines, biased estimand\nThis check came last, and it’s the one that matters most. We don’t annotate repair to get a good κ; we annotate it to answer a question, and our question compares groups. So I asked whether the frozen pipelines reach the same group comparison as the experts, following Baumann et al. (2025) on “LLM hacking”: do reasonable implementation choices change the statistical conclusion?\n\nThe pipelines. On Day 2 each team froze one pipeline, a codebook plus a prompt (Chapter 5), and ran it unchanged, three times, on 40 held-out items nobody had seen.\nThe items. 12 from autistic children’s sessions (ASD) and 28 from non-autistic children’s sessions (TD). The experts coded 8 of the 12 ASD items and 22 of the 28 TD items as repair initiations; the rest are hard negatives.\nThe estimand. The percentage of items coded as repair in the ASD group minus the same percentage in the TD group. The items were selected, so this is not a corpus rate: it’s a stand-in that shows whether a pipeline’s errors depend on the group. The shift is a pipeline’s difference minus the experts’ difference on the same items.\nScoring. Majority of three runs, no majority = not repair. The intervals resample items within each group, 10,000 times.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nASD repairs found (of 8)\nASD false alarms (of 4)\nTD repairs found (of 22)\nTD false alarms (of 6)\n% repair ASD / TD\nASD − TD [95% interval]\nShift vs. experts\n\n\n\n\nExperts\n8\n0\n22\n0\n67% / 79%\n−12 [−43, +17]\n\n\n\nA\n5\n1\n20\n2\n50% / 79%\n−29 [−61, +4]\n−17\n\n\nB\n6\n0\n19\n2\n50% / 75%\n−25 [−57, +7]\n−13\n\n\nC\n5\n1\n20\n2\n50% / 79%\n−29 [−61, +4]\n−17\n\n\nD\n5\n2\n19\n2\n58% / 75%\n−17 [−49, +15]\n−5\n\n\n\nThe pipelines miss ASD repairs. In TD sessions every pipeline found 19 or 20 of the 22 expert repairs; in ASD sessions, 5 or 6 of 8. False alarms were about the same in both groups. So the gap widens from 12 points to between 17 and 29, in the same direction for every team. One of the ASD repairs that all four pipelines dropped is a child’s turn transcribed as unintelligible, which the experts coded from the video.\nAccuracy doesn’t show it. Team B labelled 83% of ASD items correctly and 71% of TD items, so it looks better on the autistic group, and it still widens the gap by 13 points. The bias is in the direction of the errors, not in their number.\nA small shift is not the sign of a good pipeline. Team D’s gap is closest to the experts’ because its errors go both ways: it drops three ASD repairs and adds two ASD repetitions that the experts call not repair. Its ASD accuracy, 58%, is the lowest of the four (tied with A).\nThe type moves too. Among the items each pipeline called a repair in ASD sessions, the share coded repetition was 33% for A and B, 50% for C and 57% for D, against 25% for the experts; in TD sessions it stayed between 24% and 36%, against 23%. These shares rest on six or seven items, so one item moves them by about 15 points. But echoing is exactly what an autism paper would want to interpret.\nWhat 40 items can and cannot show. The intervals span about 60 points, so nobody could claim a group difference here, with or without the experts, and the shift itself is not established either (A’s paired interval runs from −51 to +18). What is suggestive is that all four pipelines move the same way, though they are not four independent replications: they share many of their errors (Chapter 6). Scale up to 383 sessions and the sampling interval shrinks, while a systematic difference in sensitivity between groups does not. That’s why validation has to report sensitivity by group and speaker, not one overall κ.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing the LLM, testing our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "05-ImprovingTogether.html",
+    "href": "05-ImprovingTogether.html",
+    "title": "5  Improving the LLM, improving our understanding",
+    "section": "",
+    "text": "5.1 Glitches first\nOn Day 2 the teams went back over their errors, revised their codebook and prompt one change at a time, logged every change, and froze one pipeline each (the kinds of change are in Chapter 8). Looking back, every change that mattered was a decision about the construct: an exclusion for affiliative repetitions, a rule for children’s open initiations, an explicit way to express uncertainty. Improving the LLM and improving our understanding of repair turned out to be the same activity.\nBefore any of that, though, there were glitches, and until they were fixed they mattered more than any prompt choice. Runs pasted with spaces instead of tabs were scored as missing. One team ran a prompt in the wrong mode and got κ 0.46, below its own no-codebook baseline. Some “majorities” were majorities of two runs, because the third was never recorded. Some worked examples were also test items, which pollutes the evaluation. Example labels that weren’t in the codebook reappeared in the output. The moral: keep a detailed logbook. All of this was discovered by checking the logbooks.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Improving the LLM, improving our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "05-ImprovingTogether.html#what-the-teams-changed",
+    "href": "05-ImprovingTogether.html#what-the-teams-changed",
+    "title": "5  Improving the LLM, improving our understanding",
+    "section": "5.2 What the teams changed",
+    "text": "5.2 What the teams changed\n\n\n\n\n\n\n\n\nTeam\nCodebook\nPrompt\n\n\n\n\nA\nNo rule changed (removed the status note and output section)\nThe codebook prompt, no examples\n\n\nB\nTwo additions: children’s open initiations (huh?, what?); an exclusion for affiliative, shared-attention repetitions\nP4 (reason first)\n\n\nC\nUnchanged\nCodebook prompt + five worked examples\n\n\nD\nA new section on uncertainty, with an uncertainty column\nCodebook prompt + four worked examples with uncertainty values\n\n\n\nOnly team C confirmed its frozen version with three full runs on dev before freezing. A, B and D ran theirs on dev only after the freeze (the dev κ below). So dev → held-out is a fair comparison for C, and a late check for the others. Then the frozen pipelines ran, unchanged, on 40 held-out items nobody had seen.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Improving the LLM, improving our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "05-ImprovingTogether.html#did-it-generalise",
+    "href": "05-ImprovingTogether.html#did-it-generalise",
+    "title": "5  Improving the LLM, improving our understanding",
+    "section": "5.3 Did it generalise?",
+    "text": "5.3 Did it generalise?\n\n\n\n\n\n\n\n\n\n\n\n\nTeam\nDev κ\nHeld-out κ (40 items)\nHeld-out κ, items 1–20\n\n\n\n\nA\n0.50\n0.65\n0.75\n\n\nB\n0.78\n0.69\n0.56\n\n\nC\n0.86\n0.65\n0.54\n\n\nD\n0.49\n0.61\n0.47\n\n\n\nThe pipelines with the highest dev κ lost the most, and all four ended between 0.61 and 0.69. Tuning on 40 items fits those items, and the experts’ readings of them, as much as it fits the construct. And small sets swing: with 20 items κ moves by 0.2 on a few items, and the two halves of the held-out set tell different stories.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Improving the LLM, improving our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "05-ImprovingTogether.html#what-carries-over",
+    "href": "05-ImprovingTogether.html#what-carries-over",
+    "title": "5  Improving the LLM, improving our understanding",
+    "section": "5.4 What carries over",
+    "text": "5.4 What carries over\nWhat carries over is the explicit decisions. A rule that is written down, argued for and logged can be checked on new cases, by humans and by the model. That is why the revised codebook, not the prompt, ended up being the main product of the course.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Improving the LLM, improving our understanding</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html",
+    "href": "06-LLMInTheLoop.html",
+    "title": "6  Designing the LLM in the loop",
+    "section": "",
+    "text": "6.1 Why a κ threshold is not enough\nAt the end of a course like this, the usual move is to scale up: let the model code the corpus, and put a human somewhere in its loop to check. I prefer to turn the phrase around and talk about the LLM in the loop. The research process is human: people set the construct, write and defend the rules, decide what counts as ambiguous and what a result means. The LLM is a tool that enters that process, and the question is what it does to it, and in particular to our thinking about the construct and its measurement.\nThe standard recipe: code a sample by hand, check κ, and if κ is “good enough”, let the model do the rest. Our held-out results show why that’s not enough.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#why-a-κ-threshold-is-not-enough",
+    "href": "06-LLMInTheLoop.html#why-a-κ-threshold-is-not-enough",
+    "title": "6  Designing the LLM in the loop",
+    "section": "",
+    "text": "Good κ, biased conclusion. All four pipelines reached κ 0.61–0.69, and all four shifted the group difference in the same direction (Chapter 4).\nA second pipeline is not an independent check. The pipelines agreed with each other (Fleiss κ 0.77, 62% of items unanimous, the closest pair at 0.90) more than with the experts, and seven items were wrong in all four.\nThe model’s uncertainty helps, but not enough. Items where the three runs split were wrong 62% of the time, unanimous items 19%. Yet 45% of all wrong labels were unanimous: a workflow that only sends split items to a human never sees almost half the errors.\nPercent agreement is close to meaningless. Repairs are about 2% of lines, so a model that never says “repair” agrees 98% of the time.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#what-an-llm-can-do-to-a-research-process",
+    "href": "06-LLMInTheLoop.html#what-an-llm-can-do-to-a-research-process",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.2 What an LLM can do to a research process",
+    "text": "6.2 What an LLM can do to a research process\nThree quite different things. It can remove friction: speed and scale. That’s the use everyone expects, and the one that needs the most safeguards. It can add friction: disagreements that force implicit decisions into the open. That’s how we mostly used it in the course, as a sparring partner that applies the codebook literally (Chapter 3). And it can make a conceptualisation explicit: rules, quotes and reasons that can be checked and argued with. A good design puts the friction where a decision has to be made, and still measures the errors nobody looks at.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#the-design-exercise",
+    "href": "06-LLMInTheLoop.html#the-design-exercise",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.3 The design exercise",
+    "text": "6.3 The design exercise\nIn the last part of Day 2 each team designed a workflow, for this project’s question or for one from their own research, and tested it on the errors of the day. I gave them three questions to start from. What does the model do alone, if anything? What sends an item to a human (or to another LLM), and what do they see? How would you know it works, including the errors nobody looks at?",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#a-map-instead-of-a-list",
+    "href": "06-LLMInTheLoop.html#a-map-instead-of-a-list",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.4 A map instead of a list",
+    "text": "6.4 A map instead of a list\nIn class I started from a list of five architectures (screen, route, verify, escalate, audit). Looking back, the list was loopy. I’d rather place designs along two dimensions: how much is left to the LLM, and how much cognitive friction the human gets, from approving the model’s label to judging independently and having to resolve the disagreement.\n\n\n\nThe map: six designs placed by how much is left to the LLM (x) and how much friction the human gets (y), with the automation-bias zone at the bottom right and the two designs from the discussion in green.\n\n\nThe bottom right is the danger zone: much is delegated, and the human only approves. That’s where automation bias lives. Two designs from the discussion move out of it.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#two-designs-from-the-discussion",
+    "href": "06-LLMInTheLoop.html#two-designs-from-the-discussion",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.5 Two designs from the discussion",
+    "text": "6.5 Two designs from the discussion\nThe first is my own proposal from the closing discussion: hidden negatives. When an LLM screens for candidates and humans adjudicate them, the humans only ever see what the model flagged. Its misses never come back, and reviewing flags measures precision, not recall. So mix a random share of the LLM’s negatives into the review queue, unmarked. Reviewers can no longer relax into “the LLM already said yes”, and the repairs they find among the hidden negatives estimate the miss rate. Two practical notes. Size it as a share of the queue, not of all negatives: in detection the model flagged about 7% of lines, so 20% of the negatives would triple the work. And since misses are rare, stratify the hidden sample toward likely misses (lines with what, huh, repeated words, xxx) and weight back.\nThe second is one team’s design, alignment first, then supervised autonomy, which moves along the map over time:\n\n\n\nOne team’s diagram: an alignment phase (human expert and LLM code the same random sample blind, compare, refine the codebook until agreement reaches a threshold on unseen samples), then supervised autonomy (the LLM codes the next batch, a human spot-checks it blind, the batch is validated, and falling below the threshold sends the workflow back to alignment).\n\n\nIt gets a lot right: independent blind coding, blind spot-checks, a way back to alignment, and an audit trail as a product. I’d ask two things of it. First, agreement ≥ 90% on what? Percent agreement is close to meaningless here (see above), so the threshold should be on κ, per group and speaker, or on the estimate the study cares about. Second, do the spot-checks include the LLM’s negatives?",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#each-design-has-a-typical-failure",
+    "href": "06-LLMInTheLoop.html#each-design-has-a-typical-failure",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.6 Each design has a typical failure",
+    "text": "6.6 Each design has a typical failure\nEvery position on the map has its own way of going wrong, and a safeguard that goes with it:\n\n\n\nTable of designs from least to most left to the LLM, each with its typical failure and a safeguard.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#three-more-loops",
+    "href": "06-LLMInTheLoop.html#three-more-loops",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.7 Three more loops",
+    "text": "6.7 Three more loops\nThe discussion went beyond routing items to humans, toward loops more interesting than “LLM codes, human checks”:\n\n\n\nThree cards: getting uncertainty out of the LLM, scripts around the LLM, and LLMs in a loop with LLMs.\n\n\nUncertainty from the LLM. Three-run splits, a confidence column, hedges, abstentions. They can grade the flags a human coder sees (order the queue, show the grade rather than the label), or enter a joint measurement model as a predictor of the LLM’s sensitivity and specificity (Gautheron et al., 2026; Dawid & Skene, 1979: see Chapter 9). They can’t replace a random audit.\nScripts around the LLM. Code can do the boring, cheap checks: format, label lists, item ids, “does T0 repeat T-1?”, “is there xxx?”, “is the quoted evidence actually in the window?”. Failures go back to the LLM with the reason. Scripts check form, not meaning, but they free the humans to think about meaning.\nLLMs in a loop with LLMs. A builder drafts the codebook from examples, and a critic (the Sarcasmatron) attacks every rule, back and forth until a draft holds. Then apply it, score it, propose edits, and back to the critic. The exchange is a written record of every decision: friction a human can read. The risk is convergence on what LLMs agree on (our frozen pipelines already agreed more with each other than with the experts), so keep a held-out set the loop never sees.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#and-scaling-up",
+    "href": "06-LLMInTheLoop.html#and-scaling-up",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.8 And scaling up?",
+    "text": "6.8 And scaling up?\nScaling is a side question, and it comes last. Once the LLM’s blind spots are known, its labels can feed the analysis without being taken at face value. Code an independent random sample by hand, blind to the model, including the model’s negatives and unanimous items, stratified by group and speaker. Estimate the model’s sensitivity and specificity per group on that sample, with their uncertainty (the model’s own uncertainty can enter as a predictor). Then build those error rates into the measurement model of the group comparison, instead of correcting afterwards or trusting a κ threshold (Gautheron et al., 2026; Egami et al., 2023: see Chapter 9).",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "06-LLMInTheLoop.html#three-principles-for-any-design",
+    "href": "06-LLMInTheLoop.html#three-principles-for-any-design",
+    "title": "6  Designing the LLM in the loop",
+    "section": "6.9 Three principles for any design",
+    "text": "6.9 Three principles for any design\nPreserve independent validation. Targeted review fixes selected cases; only a blind random sample, including negatives and unanimous cases, estimates error rates. Reviewing after seeing the model’s label is not independent corroboration.\nSeparate ambiguity from construct problems. A disagreement can be a slip, legitimate variation, or a sign that the codebook is inadequate. LLMs can audit rule consistency; they cannot establish construct validity.\nValidate against the estimand. High overall agreement can hide differential error across groups, speakers or unintelligible speech. Check whether the residual errors move the comparison you care about.\nThe goal of annotation is not to maximise agreement with a reference set. It’s to produce defensible measurements for scientific inference, and to understand what we are measuring along the way.",
+    "crumbs": [
+      "Part II — What we learned",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Designing the LLM in the loop</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html",
+    "href": "07-Codebook.html",
+    "title": "7  Codebook v0",
+    "section": "",
+    "text": "7.1 1. What we are coding\nThis is the codebook the participants started from: the same text for human coders and for the LLM. I built it from the project’s coding scheme, the original coders’ instructions and their coded examples. The teams revised it on Day 2 (Chapter 5 has what they changed), and in a next version I would have participants write their own first and compare it with this one at the end.\nOther-initiated repair (OIR) is a sequence in which one speaker signals that something in the other speaker’s prior turn needs fixing: it was not heard, not understood, or is treated as wrong or incomplete. This invites the other speaker to fix it.\nEverything is recorded on the T0 row: the type of initiation, whether the initiator understood T-1, whether T0 is taken up in T+1, and the type of repair.\nGeneral rules",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html#what-we-are-coding",
+    "href": "07-Codebook.html#what-we-are-coding",
+    "title": "7  Codebook v0",
+    "section": "",
+    "text": "Turn\nWho\nWhat it is\n\n\n\n\nT-1\nSpeaker A\nThe trouble source: the turn that is (treated as) problematic\n\n\nT0\nSpeaker B (≠ A)\nThe repair initiation: signals the trouble\n\n\nT+1\nUsually speaker A\nThe repair, i.e. the response to T0. It may be missing.\n\n\n\n\n\n\nDifferent speakers. T-1 and T0 must come from different speakers. Same speaker means self-repair, which is not coded.\nLocality. T-1, T0 and T+1 must immediately succeed each other. If the trouble source is far back, do not code.\nTurns vs. lines. A turn is all consecutive lines by one speaker, so T-1 is the other speaker’s last turn. It is usually the line just above T0, but can be two lines up when the T0 speaker’s turn is split: CHI: xxx → CAR: oh → CAR: what → CHI: blanket.\nWhat the transcripts leave out. Lines that only described an action were removed, so a T-1 can be an invisible gesture. Don’t reject a clear initiation only because the line above has the same speaker.\nForm over intention. Include any turn that takes the form of a repair initiation, even if not caused by a real misunderstanding (baited repairs, play, language-learning scaffolds, checks). Whether the initiator actually understood is recorded separately in understanding.\nBoth speakers. Both children (CHI) and caregivers (CAR) can initiate repair. Code both.\nOverlapping roles. A line can have two roles, e.g. a T+1 that is itself the T-1 of a new sequence, or a T+1 that responds with a counter-initiation.\nVerbal + non-verbal cues. If an initiation includes speech plus non-verbal cues, code it in its verbal category. Only code non-verbal when there is no utterance.\nxxx = unintelligible speech. A frequent trouble source, but xxx alone is not a code.\nWhen in doubt, look at T+1. How the other speaker responds is the best evidence of what T0 did.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html#t0-type-of-initiation-pick-one-then-subtype",
+    "href": "07-Codebook.html#t0-type-of-initiation-pick-one-then-subtype",
+    "title": "7  Codebook v0",
+    "section": "7.2 2. T0: type of initiation (pick one), then subtype",
+    "text": "7.2 2. T0: type of initiation (pick one), then subtype\n\n7.2.1 2.1 open initiation\nSignals trouble with T-1 without pointing to a specific part, leaving the whole of T-1 open to repair.\n\nquestion word: standalone open question words: what?, huh?, hmm?, what did you say?\n\nCHI: I make it go round → CAR: huh → CHI: I make it go round\nCHI: this → CAR: huh → CHI: spoon\n\nExceptions:\n\nBaited repairs: T-1 baits the listener (guess what I found? → what?; look what I got → what?). Here what? asks about a specific unexpressed referent: code restricted request.\nAttention calling (not repair): what? in response to a summons (CAR: hey Sam → CHI: what → CAR: look at this puzzle) is not repair.\n\nnon-verbal: trouble signals with no speech (shoulders up, head forward, eyebrows). Mostly visible on video only.\nother: explicit statements of non-understanding (I don’t get it) or non-lexical sounds (uuuh?).\n\n\n\n7.2.2 2.2 restricted request\nRequests repair by pointing to a specific part or referent of T-1.\n\nquestion word: targeted wh-questions (which?, where?, who?, what’s that?), plus what? in baited contexts.\n\nCHI: xxx dog → CAR: what’s that\nCAR: look what I got → CHI: what → CAR: (shows it)\n\nrepetition + question word: repeats part or all of T-1 and adds a question word to target the troublesome part.\n\nCHI: where’s my cup → CAR: your what\nCHI: and a xxx → CAR: and a what → CHI: xxx\n\nother\n\n\n\n7.2.3 2.3 restricted offer\nIdentifies the trouble and offers a candidate interpretation or reformulation of T-1 for confirmation.\n\nrecast: repeats an erroneous T-1 with changes that mainly fix syntax or morphology.\n\nCHI: she’s at Spain → CAR: oh she’s in Spain\nCHI: apples too → CAR: you want apples too → CHI: yeah\n\nunderstanding check: adds new information about T-1 to check its meaning: a concrete referent for that one, verbalising something implied, or frames like did you mean…?, you want me to…?\n\nCHI: me tired → CAR: you’re tired of the tower game → CHI: no\nCAR: which one do you want → CHI: that one → CAR: the train → CHI: yeah\n\nBoundary rule: repetitions with no new elements are repetition, not understanding check, even if they sound questioning.\nalternative answer: offers two or more candidates, usually linked by or.\n\nCHI: it’s a hat → CAR: a hat, or is it a bowl → CHI: hat\nCHI: mhm → CAR: yes or no → CHI: yes\n\nother\n\n\n\n7.2.4 2.4 repetition\nRepeats T-1, in whole or in part, in the form of a repair initiation. Minor deictic shifts (I ↔︎ you) are allowed.\n\nfull repetition: CHI: again → CAR: again → CHI: yeah\npartial repetition: CHI: one two three four → CAR: four → CHI: three\nexpanded repetition: repeats all or part of T-1 with minor added words (typically oh).\n\nCHI: the garden → CAR: oh in the garden\nCHI: you have to clap so I can jump → CAR: okay, I have to clap so you can jump → CHI: yeah\n\nBoundary rule: if only one or two words are repeated and many more are added, code restricted offer (understanding check).\nother\n\nExclusion rules for repetitions (do not code as repair):\n\nRepetitions with flat or falling intonation, when marked. (These transcripts have no intonation marks, so this rule cannot be applied from the text.)\nRepetitions that include closing or acceptance words: okay, right, alright.\nRepetitions where the speaker immediately continues with something unrelated to T-1, without leaving space for a reply.\n\nExclusions can be overridden when the repetition has questioning intonation (when marked) or the other speaker treats it as an initiation in T+1, e.g. by confirming it. The okay, I have to clap… → yeah example above is coded.\n\n\n7.2.5 2.5 other (write what it is)\n\ncorrection: explicit corrections (no, it’s not X, it’s Y), phonetic, morphosyntactic, lexical or pragmatic.\n\nCHI: cat → CAR: that’s a fox, sweetie → CHI: cat\nCHI: bananas → CAR: that’s not a banana\n\nother: any other format, e.g. re-asking an earlier question after an unsatisfactory answer: CAR: how many → CHI: ten → CAR: how many. The trouble source is still T-1 (the answer).",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html#t0-does-the-initiator-understand-t-1-yes-no-unclear",
+    "href": "07-Codebook.html#t0-does-the-initiator-understand-t-1-yes-no-unclear",
+    "title": "7  Codebook v0",
+    "section": "7.3 3. T0: does the initiator understand T-1? (yes / no / unclear)",
+    "text": "7.3 3. T0: does the initiator understand T-1? (yes / no / unclear)\nCore question: did the T0 speaker hear the words said in T-1? Be conservative: unclear whenever evidence is absent or conflicting. It is the most common answer; a transcript rarely gives enough evidence for a confident yes or no.\n\nyes: recasts, corrections and alternative answers suggest T-1 was understood; full repetitions suggest it was heard. Context: oh before a repetition, the T0 speaker going straight on, surprise, play-acting, laughing.\nno: open initiations often go with no; a partial repetition can signal that part of T-1 was not heard, but needs other evidence (an xxx in T-1, T+1 supplying the missing part). Context: the talk cannot move on until the repair happens.\nunclear: conflicting or no clear evidence.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html#t1-is-t0-taken-up-yes-no-unclear",
+    "href": "07-Codebook.html#t1-is-t0-taken-up-yes-no-unclear",
+    "title": "7  Codebook v0",
+    "section": "7.4 4. T+1: is T0 taken up? (yes / no / unclear)",
+    "text": "7.4 4. T+1: is T0 taken up? (yes / no / unclear)\n\nyes: the other speaker answers T0 with one of the repair types in §5. A counter-initiation counts only if it addresses T0.\nno: no reply (the T0 speaker keeps talking: CHI: where’s my cup → CAR: your what → CAR: okay let’s tidy up), an unrelated reply (CHI: do it again → CAR: what → CHI: look), or a bare counter-initiation.\nunclear: ambiguous.\n\nWhich line is T+1: the line immediately after T0. If that line is by the T0 speaker, uptake is no and repair type none, even if the other speaker answers a line later: CHI: boat → CAR: boat → CAR: it floats (uptake no).",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html#t1-type-of-repair-only-if-uptake-yes-otherwise-none",
+    "href": "07-Codebook.html#t1-type-of-repair-only-if-uptake-yes-otherwise-none",
+    "title": "7  Codebook v0",
+    "section": "7.5 5. T+1: type of repair (only if uptake = yes; otherwise none)",
+    "text": "7.5 5. T+1: type of repair (only if uptake = yes; otherwise none)\n\nacknowledgement: accepts or rejects the candidate in T0 (yes, yeah, mhm, no, a nod, or repeating T0 to confirm).\nrepetition of T-1: full (CHI: I make it go round → CAR: huh → CHI: I make it go round) or partial (CHI: can you take off his hat → CAR: what → CHI: his hat). A repetition may add only a response word or frame (yeah, I said).\nmodification: changes T-1:\n\nsubstitution: replaces a word (CAR: put it on the shelf → CHI: on the what → CAR: on the cupboard)\nelaboration: adds information such as a reason (CHI: I go xxx outside → CAR: you’re going outside → CHI: yeah, ’cause I want the ball)\nspecification: more specific, concrete information (CHI: can you open this → CAR: open what → CHI: this box)\nrephrasing: same content in different words (CAR: can you flip it over → CHI: over? → CAR: turn it upside down)\nremoval: drops part of T-1\n\nother: any other strategy, e.g. pointing, nodding, showing an object. After a baited look what…, the adult often shows the object (invisible here) instead of naming it: that is other too.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html#not-other-initiated-repair-do-not-code",
+    "href": "07-Codebook.html#not-other-initiated-repair-do-not-code",
+    "title": "7  Codebook v0",
+    "section": "7.6 6. Not other-initiated repair (do not code)",
+    "text": "7.6 6. Not other-initiated repair (do not code)\n\nSelf-repair inside one speaker’s turn: I want the- the blue one.\nResponses to summons: hey Sam → what? → look at this puzzle.\nExcluded repetitions (§2.4), unless questioning or treated as an initiation in T+1.\nNew topic-advancing questions: and then what happened?\nOrdinary answers and continuers (yeah, mhm) that don’t target trouble in T-1.\nThe repair itself (T+1), unless it also initiates repair.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "07-Codebook.html#output-format-for-the-llm",
+    "href": "07-Codebook.html#output-format-for-the-llm",
+    "title": "7  Codebook v0",
+    "section": "7.7 7. Output format for the LLM",
+    "text": "7.7 7. Output format for the LLM\nClassification: in a code block, one line per item, in the order given, five tab-separated columns starting with the item id; labels spelled exactly as in this codebook.\nitem_id init_type   understanding   uptake  repair_type\nitem-01 repetition  unclear yes acknowledgement\nitem-02 not repair\ninit_type ∈ {open initiation, restricted request, restricted offer, repetition, other, not repair} · understanding, uptake ∈ {yes, no, unclear} · repair_type ∈ {repetition of T-1, modification, acknowledgement, other, none}\nDetection: one line per initiation found: excerpt_id, line, init_type, and one sentence of evidence quoting what T0 does to T-1 and how T+1 responds.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Codebook v0</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html",
+    "href": "08-PromptLadder.html",
+    "title": "8  The prompt ladder",
+    "section": "",
+    "text": "8.1 Ground rules for an LLM as an annotation instrument\nThe ladder is the core of Day 1. Each rung adds one thing (a codebook, worked examples, reasoning before the label), so you can see what each component does to the model’s idea of repair. The teams ran it on their own 40 dev items, each prompt three times in fresh chats. The templates were only starting points: teams changed them as they liked and logged every version, and could add their own variants (V1, V2), e.g. P2 with their Day 1 decisions written into the codebook. Below the prompts are shortened to their core; the full output instructions are in P2.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#ground-rules-for-an-llm-as-an-annotation-instrument",
+    "href": "08-PromptLadder.html#ground-rules-for-an-llm-as-an-annotation-instrument",
+    "title": "8  The prompt ladder",
+    "section": "",
+    "text": "Only the approved instrument. Here: the university’s enterprise Copilot, never a personal account; uploaded files deleted after the course.\nOne run = one fresh chat, memory and personalisation off, so earlier runs don’t leak into later ones.\nNo web. Every prompt says use only the codebook; do not search the web or use outside knowledge; runs that show web sources are flagged.\nFix and log the model and mode (for us, Copilot’s Think deeper). You can’t set the temperature in a chat interface, so every prompt runs three times: the scoring uses the majority label and reports how often the runs agree.\nCheck the output, every time: one line per item, tab-separated, item id first. Most failures on Day 1 were format failures.\nNever paste the expert annotations or metadata (diagnosis, speaker group) into a coding chat.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#p1-no-codebook",
+    "href": "08-PromptLadder.html#p1-no-codebook",
+    "title": "8  The prompt ladder",
+    "section": "8.2 P1 · No codebook",
+    "text": "8.2 P1 · No codebook\nWhat we are usually tempted to do: hand the thinking to the model. What does it think repair is?\nYou are annotating transcripts of conversations between caregivers (CAR) and young\nchildren (CHI, 2-5 years). Do not search the web or use outside knowledge.\n\nFor each item, look at the line marked \"&gt;&gt;\" and decide whether it is an other-initiated\nrepair initiation, i.e. the speaker signals trouble with the OTHER speaker's previous talk.\nIf it is, classify it as one of: open initiation, restricted request, restricted offer,\nrepetition, other. If it is not, answer: not repair.\n\nOutput, in a code block, one item per line: item_id &lt;tab&gt; init_type. No header, no commentary.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#p2-codebook-zero-shot",
+    "href": "08-PromptLadder.html#p2-codebook-zero-shot",
+    "title": "8  The prompt ladder",
+    "section": "8.3 P2 · Codebook, zero-shot",
+    "text": "8.3 P2 · Codebook, zero-shot\nYou are a trained conversation-analytic coder. Apply the codebook below EXACTLY as written.\nUse only the codebook; do not search the web or use outside knowledge.\n\n=== CODEBOOK START ===\n[the codebook, or your team's version, pasted or uploaded]\n=== CODEBOOK END ===\n\nTask: for each item, code ONLY the line marked \"&gt;&gt;\" (the other lines are context).\nGive init_type; if it is a repair, also give understanding, uptake and repair_type\n(uptake and repair_type are judged from the line immediately after \"&gt;&gt;\", which is T+1).\nIf it is a repair but uptake is no or unclear, set repair_type to none.\nIf it is not a repair, write not repair and leave the other three columns blank.\n\nOutput inside a code block, one item per line, exactly 5 tab-separated columns starting\nwith item_id, labels spelled as in the codebook. No header row, no commentary.\nitem-01 restricted offer    yes yes acknowledgement\nitem-02 not repair",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#p3-codebook-worked-examples",
+    "href": "08-PromptLadder.html#p3-codebook-worked-examples",
+    "title": "8  The prompt ladder",
+    "section": "8.4 P3 · Codebook + worked examples",
+    "text": "8.4 P3 · Codebook + worked examples\nP2 with a block of 4–8 worked examples after the codebook, taken from the Day 1 calibration excerpts (lines both expert coders agreed on) and formatted like an item. A team that takes examples from its own dev items has to exclude them from scoring (not everyone did: Chapter 5). Choosing examples is a design decision: easy prototypes or hard boundary cases?\n=== WORKED EXAMPLES ===\n[item text]\nAnswer: item-07 restricted offer    yes yes acknowledgement\nWhy: CAR offers a candidate understanding of the child's turn; the child confirms.\n=== END EXAMPLES ===",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#p4-reason-first-then-label",
+    "href": "08-PromptLadder.html#p4-reason-first-then-label",
+    "title": "8  The prompt ladder",
+    "section": "8.5 P4 · Reason first, then label",
+    "text": "8.5 P4 · Reason first, then label\nP2, but the model first writes one sentence of evidence per item, then gives all labels in one block with the evidence as a sixth column. Does making the reasoning explicit help, when the model already reasons silently? And does the label follow from the stated reason?\n1. For each item, first write ONE short sentence quoting the evidence\n   (what T0 does to T-1, and how T+1 responds).\n2. Then, under the heading LABELS, give all labels in a single code block, 6 tab-separated\n   columns: item_id, init_type, understanding, uptake, repair_type, evidence.\nitem-01 restricted offer    yes yes acknowledgement CAR supplies the referent for CHI's \"that one\" and CHI confirms with \"yeah\".",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#d1-detection",
+    "href": "08-PromptLadder.html#d1-detection",
+    "title": "8  The prompt ladder",
+    "section": "8.6 D1 · Detection",
+    "text": "8.6 D1 · Detection\nThe codebook again, on raw 80-line excerpts with nothing marked: list every line that is a repair initiation, with its type and one sentence of evidence. One run is one chat, with the five excerpts sent one at a time. Harder, and closer to real annotation: the model has to find the repairs, not only classify them. D2 (optional) adds “be inclusive” or “only clear cases”: when would you want the one, and when the other?",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#day-2-changes-one-at-a-time",
+    "href": "08-PromptLadder.html#day-2-changes-one-at-a-time",
+    "title": "8  The prompt ladder",
+    "section": "8.7 Day 2 · Changes, one at a time",
+    "text": "8.7 Day 2 · Changes, one at a time\nAfter the error audit, teams tried one change at a time on a quick probe, and were meant to confirm their best version with three full runs (only one team got to it before the freeze):\n\n\n\n\n\n\n\nChange\nHow\n\n\n\n\nCodebook rule\nP4 with the revised codebook, nothing else changed\n\n\nDecision order\nThe model works through fixed gates: is it a candidate initiation? does an exclusion apply? which type? what happens in T+1? The evidence names the gate that decided\n\n\nName the rule\nThe evidence sentence must name the codebook section checked and why it does or does not apply\n\n\nExamples\nA contrast pair that shows a boundary, e.g. an echoed exclamation (not repair) next to an echoed naming word (repetition)\n\n\n\nThe decision order, written so human coders can follow it too:\nDecision 1. Is it a candidate repair initiation? T0 is by a different speaker from T-1 and has\n  the form of a repair initiation aimed at T-1 (form over intention). If not: not repair. Stop.\nDecision 2. Does an exclusion apply? If yes: not repair, unless in T+1 the OTHER speaker\n  treats T0 as a repair initiation, e.g. by confirming it. Stop.\nDecision 3. Which type? Only for lines that passed 1 and 2.\nDecision 4. What happens next? understanding, then uptake and repair_type from T+1.\nThe order settles conflicts between rules, which makes it a construct decision, not a formatting one: log it.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "08-PromptLadder.html#audit-the-llm-checks-the-experts",
+    "href": "08-PromptLadder.html#audit-the-llm-checks-the-experts",
+    "title": "8  The prompt ladder",
+    "section": "8.8 Audit · The LLM checks the experts",
+    "text": "8.8 Audit · The LLM checks the experts\nOne more use, run in a separate chat on Day 2: give the model the codebook and a set of expert-annotated lines, and ask it to flag annotations that seem inconsistent with the written rules, naming the rule. This surfaced places where the experts’ practice had drifted from the codebook. Careful, though: asked to find problems, an LLM finds some, its reasons are post hoc, and it never saw the video. Whether the practice or the codebook should change is a human decision.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The prompt ladder</span>"
+    ]
+  },
+  {
+    "objectID": "09-Readings.html",
+    "href": "09-Readings.html",
+    "title": "9  Readings",
+    "section": "",
+    "text": "9.1 Core\nI asked participants to read the five core texts before Day 1 (about four hours in total): one pair on repair as a construct, one pair on LLMs as annotation instruments, and one on why disagreement is data. The optional ones are for depth, or for specific roles in a team. Each reading comes with the guiding questions the participants got.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Readings</span>"
+    ]
+  },
+  {
+    "objectID": "09-Readings.html#core",
+    "href": "09-Readings.html#core",
+    "title": "9  Readings",
+    "section": "",
+    "text": "9.1.1 A. Repair: the construct\n\nDingemanse, M., Roberts, S. G., Baranova, J., Blythe, J., Drew, P., Floyd, S., … Enfield, N. J. (2015). Universal principles in the repair of communication problems. PLOS ONE, 10(9), e0136100. https://doi.org/10.1371/journal.pone.0136100 (open access)\n\nGuiding questions: What are the three basic types of repair initiator, and why do speakers prefer the most specific one available? How often does repair happen? What would you expect to change when one participant is 2 years old, or 5, or 10?\n\nClark, E. V. (2020). Conversational repair and the acquisition of language. Discourse Processes, 57(5–6), 441–459. https://doi.org/10.1080/0163853X.2020.1719795\n\nGuiding questions: How do adults’ repair initiations work as feedback for children? Our coding scheme counts an adult reformulation as repair even when the adult clearly understood the child (“form over intention”), and codes understanding in a separate field. Why is that useful for studying acquisition, and what does it cost? (understanding is our hardest field: even trained coders agree poorly on it.)\n\n\n\n\n9.1.2 B. LLMs as annotation instruments\n\nTörnberg, P. (2024). Best practices for text annotation with large language models. Sociologica, 18(2), 67–85. https://doi.org/10.6092/issn.1971-8853/19461\n\nGuiding questions: Which of the practices can we actually follow with a conversational interface like Copilot (no temperature, changing models)? What should we report?\n\nHalterman, A., & Keith, K. A. (2025). Codebook LLMs: Evaluating LLMs as measurement tools for political science concepts. arXiv:2407.10747. Read the main text (pp. 1–22); the appendices are optional.\n\nGuiding questions: What does it mean to “prepare a codebook for both humans and LLMs”? Which of their five stages map onto our two days? What kinds of errors do LLMs make when following a codebook?\n\n\n\n\n9.1.3 C. Disagreement is data\n\nPlank, B. (2022). The “problem” of human label variation: On ground truth in data, modeling and evaluation. Proceedings of EMNLP 2022, 10671–10682. https://aclanthology.org/2022.emnlp-main.731\n\nGuiding questions: When two trained coders disagree on whether CAR: more is a repair, is one of them wrong? What should count as “expert annotation” for evaluating an LLM?",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Readings</span>"
+    ]
+  },
+  {
+    "objectID": "09-Readings.html#optional",
+    "href": "09-Readings.html#optional",
+    "title": "9  Readings",
+    "section": "9.2 Optional",
+    "text": "9.2 Optional\nWhere our data come from\n\nConnecticut Autism and Language Lab (n.d.). Connect Project. University of Connecticut. https://autismlanguagelab.psychology.uconn.edu/home-2/ready-to-connect-project/. A teen corpus considered for a transfer test (dropped): autistic and non-autistic adolescents getting to know each other over Zoom. No paper yet.\nFusaroli, R., Weed, E., Fein, D., & Naigles, L. (2019). Hearing me hearing you: Reciprocal effects between child and parent language in autism and typical development. Cognition, 183, 1–18. https://doi.org/10.1016/j.cognition.2018.10.022. The 2–5yo corpus used in the course: autistic and typically developing children and their caregivers, followed over six visits.\nCox, C., Fusaroli, R., Nielsen, Y. A., Cho, S., Rocca, R., Simonsen, A., … Parish-Morris, J. (2025). Social context matters for turn-taking dynamics: A comparative study of autistic and typically developing children. Cognitive Science, 49, e70124. https://doi.org/10.1111/cogs.70124 (open access). An 8–16yo corpus considered for a transfer test (dropped): children in conversation with an adult over the phone.\n\nRepair in more depth\n\nKendrick, K. H. (2015). Other-initiated repair in English. Open Linguistics, 1, 164–190. https://doi.org/10.2478/opli-2014-0009 (open access). The best fine-grained catalogue of formats, including things that look like repair but that he treats as doing something else (surprise, jokes, pre-disagreements). Compare with our “form over intention” rule: which of his non-repairs would our scheme count?\nSchegloff, E. A., Jefferson, G., & Sacks, H. (1977). The preference for self-correction in the organization of repair in conversation. Language, 53(2), 361–382. The classic.\nKlein, W. (2021). Managing trouble spots in conversation: Other-initiated repair elicitations produced by a bilingual youth with autism. Pragmatics, 31(2), 225–249. https://doi.org/10.1075/prag.19042.kle (open access). Repair initiated by an autistic youth in family conversation.\n\nComputational approaches to repair and child language\n\nNgo, A., Rollet, N., Pelachaud, C., & Clavel, C. (2025). “Mm, Wat?” Detecting other-initiated repair requests in dialogue. Proceedings of EMNLP 2025, 22926–22939. https://aclanthology.org/2025.emnlp-main.1168. A supervised, multimodal detector (text + prosody). What does prosody give that our transcripts don’t?\nNikolaus, M., Agrawal, A., Kaklamanis, P., Warstadt, A., & Fourtassi, A. (2024). Automatic annotation of grammaticality in child-caregiver conversations. LREC-COLING 2024. arXiv:2403.14208. A complete coding scheme → human agreement → model → corpus-scale pipeline for 2–5-year-olds, fine-tuned rather than prompted.\n\nWhat LLM labels do to your conclusions\n\nBaumann, J., Röttger, P., Urman, A., Wendsjö, A., Plaza-del-Arco, F. M., Gruber, J. B., & Hovy, D. (2025). Large language model hacking: Quantifying the hidden risks of using LLMs for text annotation. arXiv:2509.08825. Main text pp. 1–35 (the PDF is 97 pages with appendices). We reproduced a small version of this on Day 2 (see Chapter 4).\nEgami, N., Hinck, M., Stewart, B. M., & Wei, H. (2023). Using imperfect surrogates for downstream inference: Design-based supervised learning for social science applications of large language models. NeurIPS 2023. Why 85% accuracy can still give you a biased ASD-vs-TD comparison, and how a small expert-annotated sample fixes it.\nGautheron, L., Kidd, E., Malko, A., Lavechin, M., & Cristia, A. (2026). Classification errors distort findings in automated speech processing: Examples and solutions from child-development research. Behavior Research Methods, 58(6), 168. Preprint: arXiv:2508.15637 (open access). Main text pp. 1–35. Same problem, child-language data: automatic labels shrank the sibling effect on adult input by 20–80%. Their fix builds the classifier’s errors (and multiple annotations) into a Bayesian model, instead of correcting afterwards.\n\nAmbiguity\n\nDingemanse, M. (2020). Why language remains the most flexible brain-to-brain interface. Aeon, August 2020. https://doi.org/10.5281/zenodo.4014750 (open access, short). Why the slippery edge of phenomena like repair is also a source of flexibility in interaction.\nBirhane, A. (2021). The impossibility of automating ambiguity. Artificial Life, 27(1), 44–61. https://doi.org/10.1162/artl_a_00336. The academic case for why ambiguity resists automation.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Readings</span>"
+    ]
+  },
+  {
+    "objectID": "09-Readings.html#also-cited-in-the-slides-and-these-notes",
+    "href": "09-Readings.html#also-cited-in-the-slides-and-these-notes",
+    "title": "9  Readings",
+    "section": "9.3 Also cited in the slides and these notes",
+    "text": "9.3 Also cited in the slides and these notes\n\nDawid, A. P., & Skene, A. M. (1979). Maximum likelihood estimation of observer error-rates using the EM algorithm. Journal of the Royal Statistical Society, Series C, 28(1), 20–28. The classic model of several fallible coders and a hidden true label.\nParasuraman, R., & Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. Human Factors, 52(3), 381–410. Automation bias.\nBuçinca, Z., Malaya, M. B., & Gajos, K. Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. Proceedings of the ACM on Human-Computer Interaction, 5(CSCW1), 188. Why the human should judge before seeing the model’s label.\nRöttger, P., Vidgen, B., Hovy, D., & Pierrehumbert, J. B. (2022). Two contrasting data annotation paradigms for subjective NLP tasks. Proceedings of NAACL 2022, 175–190. Prescriptive vs. descriptive annotation.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Readings</span>"
+    ]
+  },
+  {
+    "objectID": "10-RunningItAgain.html",
+    "href": "10-RunningItAgain.html",
+    "title": "10  Running it again",
+    "section": "",
+    "text": "10.1 What you need\nIf you want to run something like this with your own construct and data, these notes have the codebook, the prompts, the readings and the plan. What they don’t have is the data and the scoring sheets (ask me if you want the sheets). Here is what to bring, and what I’d change next time.\nA construct with a written coding scheme, and someone who knows how it is used in practice. The gap between the two is where much of the learning happens.\nExpert-annotated items: a dev set per team, and a common held-out set that nobody sees until the pipelines are frozen.\nAn approved LLM interface for your data, and the discipline of three runs per prompt in fresh chats.\nA scoring sheet and a logbook per team: κ, sensitivity and specificity per run and for the majority, and every prompt, run and codebook decision written down.\nThe estimand: the comparison your research question depends on, so that every pipeline gets checked against it, not only against κ.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Running it again</span>"
+    ]
+  },
+  {
+    "objectID": "10-RunningItAgain.html#what-id-change",
+    "href": "10-RunningItAgain.html#what-id-change",
+    "title": "10  Running it again",
+    "section": "10.2 What I’d change",
+    "text": "10.2 What I’d change\nSome of this comes from the closing discussions, some from what broke along the way.\n\n10.2.1 Longer, with modules chosen for the audience\nTwo days were not enough. Next time: three or four days, a longer core, then modules chosen for the people in the room.\nThe biggest change to the core is that the teams build the codebook and the prompts themselves, instead of getting them ready-made. They write a first codebook from the readings and their own calibration disagreements, write their own prompts from it, and revise both after the audit. Our codebook and prompts come in only at the end of each step, as a comparison (“your codebook vs. ours” is a good exercise in itself), and as a fallback for a team that gets stuck or a course that runs late.\n\n\n\n\n\n\n\n\nDay\nMorning\nAfternoon\n\n\n\n\n1 · The construct\nRepair and the coding scheme; the estimand; code by hand; the human ceiling\nWrite your own codebook from the readings and the calibration disagreements; compare with ours\n\n\n2 · The instrument\nWrite your own prompts (zero-shot, codebook, examples, reasoning); three runs each; detection\nError audit; revise the codebook and the prompt; freeze\n\n\n3 · The test\nHeld-out run, classification and detection, with a blind human baseline; group bias and estimands\nA module\n\n\n4 (optional) · Modules\nA module\nA module, or your own projects\n\n\n\nThe modules, each half a day to a day:\n\nGeneralisation. Run the frozen pipelines on another population: older children talking with an adult, or teenagers talking with each other (the two corpora we considered and dropped, Chapter 9). Which rules carry over, and which were really about 2–5-year-olds and their caregivers?\nYour own open model. Install an open model, say OLMo, run the ladder on it, and perhaps fine-tune it on the expert annotations. No more chat-interface limits: the model version is fixed, the temperature can be set, every prompt is logged, and someone else can rerun the whole pipeline.\nSystematic reviews and meta-analyses. Screening abstracts and extracting data from papers are annotation tasks too, with a codebook (the inclusion criteria, the extraction sheet) and an estimand (the pooled effect). Same steps: the human ceiling, the ladder, the audit, the held-out test, and whether the pipeline changes the meta-analytic conclusion.\nLLM in the loop, built and run. Design a workflow in detail, run it, and evaluate it (below).\n\n\n\n10.2.2 Simpler materials, and a visible overview\nEach team had a shared Google Sheet: the team’s items with the expert annotations, a paste tab for each prompt version, and a summary computing κ, sensitivity and specificity for every run and for the majority. Next to it, a logbook of every prompt, run and codebook decision.\nThe sheets were too complicated. One paste tab per run and one summary would do. Pasting was also fragile: output pasted with spaces instead of tabs was scored as missing, and nothing stopped a team from pasting a dev run into the held-out tab (it happened once). Next time the sheet should accept tabs, semicolons and commas, and flag wrong column counts and items from the wrong set.\nA fixed freeze form would make sure a frozen pipeline arrives complete (prompt, codebook, mode, detection prompt: no team sent the last one). The course map (Chapter 1) should come back at the start of every module, not only of each day, with “you are here”, so it’s obvious what each step produces and where it’s heading. And the speaker labels: the adult is the caregiver, not always the mother, so CAR everywhere.\n\n\n10.2.3 Estimands from day one\nThe group-bias result (every pipeline widened the autistic–non-autistic gap) came at the very end of Day 2. Next time the estimand comes first: what will the paper claim, and does each prompt version move it? Every version gets scored on the estimand next to κ.\n\n\n10.2.4 The LLM-in-the-loop module\nThe designs in Chapter 6 deserve to be built, not just discussed: hidden negatives in a review queue, with the miss rate estimated at the end; a script checker around the LLM (format, labels, cheap rule checks, whether P4’s quoted evidence is in the window), with failures sent back to the model; an uncertainty-graded queue, with a check of whether the model’s uncertainty is calibrated; and a builder–critic loop with the Sarcasmatron, run on a team’s own codebook, with a held-out set the loop never sees.",
+    "crumbs": [
+      "Part III — Running it yourself",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Running it again</span>"
+    ]
+  }
+]
