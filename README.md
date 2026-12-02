@@ -28,11 +28,10 @@ Slide images in `images/` are exported from the public PDF (the four LLM-in-the-
 
 ## Publish (GitHub Pages)
 
-The repository name in `_quarto.yml` (`fusaroli/llm-repair-hackathon`) is a placeholder: change `site-url` and `repo-url` if you pick another.
+Live at https://fusaroli.github.io/llm-repair-hackathon/ (repo `fusaroli/llm-repair-hackathon`, published 2 Dec 2026). The site is served from the `gh-pages` branch; `main` holds the sources. To update after a change:
 
 ```
 cd website
-git init && git add . && git commit -m "Course website"
-gh repo create fusaroli/llm-repair-hackathon --public --source=. --push
-quarto publish gh-pages
+git add . && git commit -m "..." && git push
+quarto publish gh-pages --no-prompt     # renders (runs check_public.py) and pushes _site to gh-pages
 ```
